@@ -38,16 +38,9 @@
     }
     h1, h2, h3, .font-display { font-family: 'Prompt', sans-serif; }
 
-    /* Hide scrollbar for horizontal chip rows */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Custom range slider */
-    input[type="range"] {
-      accent-color: #FF6338;
-    }
-
-    /* Smooth tab panel fade */
     .tab-panel { display: none; animation: fadeIn 0.2s ease-out; }
     .tab-panel.active { display: block; }
     @keyframes fadeIn {
@@ -55,15 +48,12 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Dark Mode form inputs */
     input[type="text"], input[type="url"], input[type="number"], input[type="password"], select, textarea {
       background-color: #181412;
       color: #F5F2F0;
       border-color: #352E2A;
     }
-    input::placeholder, textarea::placeholder {
-      color: #7D736D;
-    }
+    input::placeholder, textarea::placeholder { color: #7D736D; }
 
     /* ==================== LIGHT THEME OVERRIDES ==================== */
     html.light-theme body,
@@ -121,20 +111,23 @@
     <!-- ==================== HEADER ==================== -->
     <header class="sticky top-0 z-40 bg-[#13100E]/95 backdrop-blur-md border-b border-[#2A2320]">
       <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
-        <!-- Brand -->
-        <div class="flex items-center gap-2.5 min-w-0">
+        <!-- Brand (Clickable to rename website) -->
+        <button id="btn-edit-site-name" type="button" class="flex items-center gap-2.5 min-w-0 text-left group" title="แตะเพื่อเปลี่ยนชื่อเว็บ">
           <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#FF6338] to-[#FF3D00] flex items-center justify-center shadow-lg shadow-[#FF6338]/20 shrink-0">
             <i data-lucide="clapperboard" class="w-5 h-5 text-white"></i>
           </div>
           <div class="min-w-0">
-            <h1 class="font-display font-bold text-sm sm:text-base leading-tight text-main text-stone-100 truncate">
-              AffClip Studio
-            </h1>
+            <div class="flex items-center gap-1">
+              <h1 id="header-site-name" class="font-display font-bold text-sm sm:text-base leading-tight text-main text-stone-100 truncate">
+                AffClip Studio
+              </h1>
+              <i data-lucide="pencil" class="w-3 h-3 text-sub text-stone-400 opacity-60 group-hover:opacity-100 shrink-0"></i>
+            </div>
             <p class="text-[10px] sm:text-xs text-sub text-stone-400 truncate">
               สินค้าขายดี → ลิงก์ → prompt คลิป
             </p>
           </div>
-        </div>
+        </button>
 
         <!-- Desktop / Tablet Top Navigation -->
         <nav class="hidden md:flex items-center gap-1 bg-[#1C1816] surface-soft border border-[#2F2825] rounded-full p-1">
@@ -239,8 +232,8 @@
           <span id="product-active-category" class="text-xs text-sub text-stone-400">ทั้งหมด</span>
         </div>
 
-        <!-- Product Cards Grid (1 col mobile, 2 cols iPad, 2-3 cols desktop) -->
-        <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-3"></div>
+        <!-- Product Cards Grid -->
+        <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
 
         <!-- Expand 10 -> 50 Button -->
         <div id="expand-wrap" class="pt-2 text-center">
@@ -278,140 +271,117 @@
           </div>
         </div>
 
-        <!-- 2-Column Studio Layout on Desktop -->
+        <!-- 2-Column Studio Layout -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <!-- Left Column: Video Style & Duration -->
           <div class="space-y-4">
-            <!-- 12 Video Styles -->
+            <!-- 12 Video Styles matching video -->
             <div class="surface-card bg-[#1C1816] border border-[#2F2825] rounded-2xl p-4 space-y-3">
               <div class="flex items-center justify-between">
                 <h3 class="font-display font-semibold text-sm text-main text-stone-100 flex items-center gap-1.5">
                   <i data-lucide="wand-2" class="w-4 h-4 text-[#FF6338]"></i>
                   1. แนวคลิป (12 แบบ)
                 </h3>
-                <span id="selected-style-badge" class="text-[11px] font-semibold text-[#FF6338]">ป้ายยาเพื่อน</span>
+                <span id="selected-style-badge" class="text-[11px] font-semibold text-[#FF6338]">UGC รีวิวแบบลงมือ</span>
               </div>
               <div id="style-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
             </div>
 
-            <!-- Duration Slider -->
-            <div class="surface-card bg-[#1C1816] border border-[#2F2825] rounded-2xl p-4 space-y-2.5">
+            <!-- Duration Quick Buttons (15 / 20 / 30 / 60s) -->
+            <div class="surface-card bg-[#1C1816] border border-[#2F2825] rounded-2xl p-4 space-y-3">
               <div class="flex items-center justify-between">
                 <h3 class="font-display font-semibold text-sm text-main text-stone-100 flex items-center gap-1.5">
                   <i data-lucide="clock" class="w-4 h-4 text-[#FF6338]"></i>
                   2. ความยาวคลิป (แนวตั้ง 9:16)
                 </h3>
-                <span id="duration-label" class="font-display font-bold text-sm text-[#FF6338]">15 วินาที</span>
+                <span id="duration-shot-hint" class="text-[11px] text-[#FF6338] font-semibold">3 ช็อต · ช็อตละ ~6–7 วิ</span>
               </div>
-              <input id="duration-slider" type="range" min="10" max="60" step="5" value="15" class="w-full cursor-pointer" />
-              <div class="flex justify-between text-[10px] text-sub text-stone-400">
-                <span>10 วิ (สั้นกระชับ)</span>
-                <span>30 วิ (รีวิวครบ)</span>
-                <span>60 วิ (เล่าเรื่องจัดเต็ม)</span>
-              </div>
+              <div id="duration-pills" class="grid grid-cols-4 gap-2"></div>
             </div>
 
-            <!-- Voiceover -->
-            <div class="surface-card bg-[#1C1816] border border-[#2F2825] rounded-2xl p-4 space-y-2.5">
+            <!-- Voice & Speaker Type matching video -->
+            <div class="surface-card bg-[#1C1816] border border-[#2F2825] rounded-2xl p-4 space-y-3">
               <h3 class="font-display font-semibold text-sm text-main text-stone-100 flex items-center gap-1.5">
                 <i data-lucide="mic" class="w-4 h-4 text-[#FF6338]"></i>
-                3. เสียงพากย์
+                3. ตัวละครพูด & เสียงพากย์
               </h3>
-              <div id="voice-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+              <div id="speaker-origin-pills" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+              <div class="space-y-1.5 pt-1">
+                <p class="text-[11px] text-sub text-stone-400">โทนเสียงพูดในคลิป (Auto Dialogue ใน Prompt):</p>
+                <div id="voice-grid" class="grid grid-cols-2 gap-2"></div>
+              </div>
             </div>
           </div>
 
-          <!-- Right Column: AI Character & Gemini Instructions -->
+          <!-- Right Column: Character Lock (10 Presets + Upload) & Extra Note -->
           <div class="space-y-4">
-            <!-- Character Mode -->
+            <!-- Lock Character Face -->
             <div class="surface-card bg-[#1C1816] border border-[#2F2825] rounded-2xl p-4 space-y-3">
-              <h3 class="font-display font-semibold text-sm text-main text-stone-100 flex items-center gap-1.5">
-                <i data-lucide="user-round" class="w-4 h-4 text-[#FF6338]"></i>
-                4. ตัวละคร AI (ไม่ต้องถ่ายหน้าเอง)
-              </h3>
-              <div class="grid grid-cols-3 gap-2">
-                <button type="button" data-charmode="none" class="char-mode-btn py-2 px-2 rounded-xl border text-xs font-display font-medium transition">ไม่เลือกหน้า</button>
-                <button type="button" data-charmode="preset" class="char-mode-btn py-2 px-2 rounded-xl border text-xs font-display font-medium transition">เลือกตัวอย่าง</button>
-                <button type="button" data-charmode="upload" class="char-mode-btn py-2 px-2 rounded-xl border text-xs font-display font-medium transition">อัปโหลดเอง</button>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-display font-semibold text-sm text-main text-stone-100 flex items-center gap-1.5">
+                  <i data-lucide="scan-face" class="w-4 h-4 text-[#FF6338]"></i>
+                  4. ล็อกหน้าตัวละคร (10 คน หรืออัปโหลดเอง)
+                </h3>
+                <span id="char-lock-status" class="text-[10px] px-2 py-0.5 rounded-full bg-[#FF6338]/15 text-[#FF6338] font-semibold">ล็อกหน้าแล้ว</span>
               </div>
+              <p class="text-[11px] text-sub text-stone-400">
+                เลือกตัวละครเพื่อล็อกหน้าให้เหมือนเดิมทุกช็อต (แนบรูปนี้คู่กับรูปสินค้าใน Google Flow / Meta AI)
+              </p>
 
-              <!-- Preset Character Picker -->
-              <div id="char-preset-box" class="hidden space-y-2 pt-1">
-                <p class="text-[11px] text-sub text-stone-400">เลือกสไตล์ตัวละครตัวอย่าง:</p>
-                <div id="char-preset-grid" class="grid grid-cols-2 gap-2"></div>
-              </div>
+              <!-- Horizontal Scroll Character Carousel matching video -->
+              <div id="char-carousel" class="flex items-stretch gap-2.5 overflow-x-auto no-scrollbar pb-1.5"></div>
 
-              <!-- Upload Character Image -->
-              <div id="char-upload-box" class="hidden space-y-2 pt-1">
-                <label class="block w-full border border-dashed border-[#4A3F3A] rounded-xl p-3 text-center cursor-pointer hover:border-[#FF6338] transition">
-                  <input id="char-upload-input" type="file" accept="image/*" class="hidden" />
-                  <span class="text-xs text-sub text-stone-300 flex items-center justify-center gap-1.5">
-                    <i data-lucide="image-plus" class="w-4 h-4 text-[#FF6338]"></i>
-                    แตะเพื่ออัปโหลดรูปตัวละครอ้างอิง
-                  </span>
-                </label>
-                <div id="char-upload-preview-wrap" class="hidden flex items-center gap-3 p-2 rounded-xl surface-soft bg-[#25201D]">
-                  <img id="char-upload-preview" src="" alt="Character" class="w-12 h-12 rounded-lg object-cover" />
-                  <div class="flex-1 min-w-0">
-                    <p id="char-upload-name" class="text-xs font-semibold truncate text-main text-stone-100"></p>
-                    <p class="text-[10px] text-sub text-stone-400">จะถูกระบุเป็น Reference Image ใน Prompt</p>
-                  </div>
-                </div>
-              </div>
+              <!-- Hidden Upload Input -->
+              <input id="char-upload-input" type="file" accept="image/*" class="hidden" />
 
-              <!-- Gender / Age / Framing -->
-              <div class="grid grid-cols-3 gap-2 pt-1">
+              <!-- Selected Character Info Bar -->
+              <div id="char-selected-summary" class="p-2.5 rounded-xl surface-soft bg-[#25201D] border border-[#352E2A] flex items-center gap-3"></div>
+
+              <!-- Framing Selector -->
+              <div class="grid grid-cols-2 gap-2 pt-1">
                 <div>
-                  <label class="block text-[11px] text-sub text-stone-400 mb-1">เพศ</label>
-                  <select id="char-gender" class="w-full border rounded-xl px-2.5 py-2 text-xs outline-none">
-                    <option value="หญิง">ผู้หญิง</option>
-                    <option value="ชาย">ผู้ชาย</option>
-                    <option value="ไม่ระบุเพศ">ไม่ระบุ</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="block text-[11px] text-sub text-stone-400 mb-1">ช่วงอายุ</label>
-                  <select id="char-age" class="w-full border rounded-xl px-2.5 py-2 text-xs outline-none">
-                    <option value="20-25 ปี">20–25 ปี</option>
-                    <option value="25-35 ปี" selected>25–35 ปี</option>
-                    <option value="35-45 ปี">35–45 ปี</option>
-                    <option value="วัยรุ่น 18-22 ปี">18–22 ปี</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="block text-[11px] text-sub text-stone-400 mb-1">เห็นตัวแค่ไหน</label>
+                  <label class="block text-[11px] text-sub text-stone-400 mb-1">มุมกล้อง / เห็นตัวแค่ไหน</label>
                   <select id="char-framing" class="w-full border rounded-xl px-2.5 py-2 text-xs outline-none">
-                    <option value="เห็นแค่มือถือสินค้า (POV)">เห็นแค่มือ</option>
-                    <option value="ครึ่งตัวบน (Medium Shot)" selected>ครึ่งตัวบน</option>
-                    <option value="โคลสอัพหน้าและสินค้า">โคลสอัพ</option>
+                    <option value="ครึ่งตัวบน (Medium Shot)" selected>ครึ่งตัวบน (แนะนำ)</option>
+                    <option value="เห็นแค่มือถือสินค้า (POV)">เห็นแค่มือ (POV)</option>
+                    <option value="โคลสอัพหน้าและสินค้า">โคลสอัพหน้า+สินค้า</option>
                     <option value="เต็มตัว (Full Body)">เต็มตัว</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] text-sub text-stone-400 mb-1">ฉากหลังหลัก</label>
+                  <select id="char-setting" class="w-full border rounded-xl px-2.5 py-2 text-xs outline-none">
+                    <option value="ห้องคอนโดแสงธรรมชาติอบอุ่น">ห้องคอนโดแสงธรรมชาติ</option>
+                    <option value="โต๊ะเครื่องแป้งมินิมอลคลีนๆ">โต๊ะเครื่องแป้งมินิมอล</option>
+                    <option value="โต๊ะทำงานแสงไฟนุ่มๆ">โต๊ะทำงานโมเดิร์น</option>
+                    <option value="คาเฟ่/กลางแจ้งแสงแดดเช้า">คาเฟ่ / แสงแดดเช้า</option>
                   </select>
                 </div>
               </div>
             </div>
 
-            <!-- Custom Gemini Instructions & Optional API Key -->
+            <!-- Custom Instructions + Optional Gemini API Key + CTA -->
             <div class="surface-card bg-[#1C1816] border border-[#2F2825] rounded-2xl p-4 space-y-3">
               <h3 class="font-display font-semibold text-sm text-main text-stone-100 flex items-center gap-1.5">
                 <i data-lucide="message-square-plus" class="w-4 h-4 text-[#FF6338]"></i>
-                5. คำสั่งเพิ่มเติม (ใช้กับ Gemini)
+                5. คำสั่งเพิ่มเติม (ไม่บังคับ)
               </h3>
               <textarea
                 id="studio-custom-note"
                 rows="3"
-                placeholder="เช่น เน้นจุดขายกันน้ำ ติดทนทั้งวัน, ฉากแสงแดดเช้าในห้องนอนมินิมอล, ปิดท้ายให้กดตะกร้าส้ม..."
+                placeholder="เช่น เน้นจุดขายคุมมัน กันเหงื่อ ติดทนทั้งวัน, ปิดท้ายให้กดพิกัดตะกร้าส้ม..."
                 class="w-full border rounded-xl px-3 py-2.5 text-xs outline-none focus:border-[#FF6338]"
               ></textarea>
 
               <details class="text-xs">
                 <summary class="cursor-pointer text-sub text-stone-400 hover:text-[#FF6338] select-none">
-                  ตั้งค่า Gemini API Key (ไม่บังคับ — มีระบบสร้างในตัวพร้อมใช้ทันที)
+                  ตั้งค่า Gemini API Key (ไม่บังคับ — ใช้งานฟรีได้เลยโดยไม่ต้องใส่คีย์)
                 </summary>
                 <div class="mt-2 space-y-1.5">
                   <input
                     id="gemini-api-key"
                     type="password"
-                    placeholder="วาง Gemini API Key (AIza...) ถ้าต้องการให้เรียก Gemini จริง"
+                    placeholder="วาง Gemini API Key (AIza...) หากต้องการให้ Gemini ช่วยแต่งบทเพิ่ม"
                     class="w-full border rounded-xl px-3 py-2 text-xs outline-none"
                   />
                   <p class="text-[10px] text-sub text-stone-400">เก็บไว้ในเครื่องคุณเท่านั้น ไม่ส่งไปเซิร์ฟเวอร์อื่น</p>
@@ -424,7 +394,7 @@
                 class="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#FF6338] to-[#FF4A1C] hover:opacity-95 active:scale-[0.99] text-stone-950 font-display font-bold text-sm shadow-lg shadow-[#FF6338]/25 flex items-center justify-center gap-2 transition"
               >
                 <i data-lucide="sparkles" class="w-4 h-4"></i>
-                <span>สร้าง prompt คลิป</span>
+                <span>+ สร้าง prompt คลิป (ได้ 2 เวอร์ชัน A / B)</span>
               </button>
             </div>
           </div>
@@ -438,79 +408,129 @@
             <i data-lucide="file-text" class="w-6 h-6 text-[#FF6338]"></i>
           </div>
           <h3 class="font-display font-bold text-base text-main text-stone-100">ยังไม่มี Prompt ที่สร้าง</h3>
-          <p class="text-xs text-sub text-stone-400">เลือกสินค้าจากแท็บ "สินค้า" แล้วกด "สร้าง prompt คลิป" ในแท็บ "สตูดิโอ" ได้เลย</p>
+          <p class="text-xs text-sub text-stone-400">เลือกสินค้าจากแท็บ "สินค้า" แล้วกด "+ สร้าง prompt คลิป" ในแท็บ "สตูดิโอ" ได้เลย</p>
           <button type="button" onclick="switchTab('products')" class="px-4 py-2 rounded-xl bg-[#FF6338] text-stone-950 font-display font-bold text-xs">
             ไปเลือกสินค้า
           </button>
         </div>
 
         <div id="result-content" class="hidden space-y-4">
-          <!-- Product + Affiliate Link Card -->
+          <!-- Step 4 Top Card: Selected Product + Affiliate Link -->
           <div class="surface-card bg-[#1C1816] border border-[#2F2825] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
-              <div id="result-product-thumb" class="w-14 h-14 rounded-xl bg-[#25201D] surface-soft overflow-hidden shrink-0 flex items-center justify-center"></div>
+              <div id="result-product-thumb" class="shrink-0"></div>
               <div class="min-w-0">
                 <p id="result-product-name" class="font-display font-bold text-sm text-main text-stone-100 line-clamp-1"></p>
                 <p id="result-meta-tags" class="text-[11px] text-sub text-stone-400 mt-0.5"></p>
-                <div class="mt-1.5 flex items-center gap-1.5">
-                  <span class="text-[11px] text-[#FF6338] font-mono truncate max-w-[210px] sm:max-w-xs" id="result-aff-link"></span>
-                </div>
+                <p id="result-aff-link" class="text-[11px] text-[#FF6338] font-mono truncate max-w-[230px] sm:max-w-sm mt-1"></p>
               </div>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
+            <div class="flex items-center gap-2 shrink-0 flex-wrap">
               <button id="btn-copy-result-link" type="button" class="px-3 py-2 rounded-xl bg-[#25201D] surface-soft border border-[#3A322E] text-xs font-display font-medium text-main text-stone-100 hover:border-[#FF6338] flex items-center gap-1.5">
                 <i data-lucide="link-2" class="w-3.5 h-3.5 text-[#FF6338]"></i>
                 ก๊อปลิงก์ Aff
               </button>
               <button id="btn-copy-all-result" type="button" class="px-3.5 py-2 rounded-xl bg-[#FF6338] text-stone-950 text-xs font-display font-bold flex items-center gap-1.5">
                 <i data-lucide="copy-check" class="w-3.5 h-3.5"></i>
-                คัดลอกทั้งหมด
+                คัดลอกทุกช็อต
               </button>
             </div>
           </div>
 
-          <!-- 2-Col Result Cards -->
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <!-- AI Video Prompt -->
-            <div class="surface-card bg-[#1C1816] border border-[#2F2825] rounded-2xl p-4 space-y-2.5">
-              <div class="flex items-center justify-between">
-                <h3 class="font-display font-bold text-sm text-main text-stone-100 flex items-center gap-1.5">
-                  <i data-lucide="video" class="w-4 h-4 text-[#FF6338]"></i>
-                  AI Video Prompt (9:16 — Kling / Veo / Runway)
-                </h3>
-                <button type="button" data-copy-target="result-video-prompt" class="copy-block-btn px-2.5 py-1 rounded-lg bg-[#25201D] surface-soft border border-[#3A322E] text-[11px] font-medium text-main text-stone-200 hover:border-[#FF6338]">
-                  คัดลอก
+          <!-- Step 4A: Download Character + Product Images (for Flow / Meta AI) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <!-- Character Reference Card -->
+            <div class="surface-card bg-[#1C1816] border border-[#2F2825] rounded-2xl p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-display font-bold text-main text-stone-100 flex items-center gap-1.5">
+                  <i data-lucide="user-check" class="w-4 h-4 text-[#FF6338]"></i>
+                  ตัวละครที่ล็อกหน้า
+                </span>
+                <button id="btn-download-char-img" type="button" class="px-3 py-1.5 rounded-xl bg-[#FF6338] hover:bg-[#FF5222] text-stone-950 text-[11px] font-display font-bold flex items-center gap-1">
+                  <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                  บันทึกรูปตัวละคร
                 </button>
               </div>
-              <pre id="result-video-prompt" class="whitespace-pre-wrap font-sans text-xs leading-relaxed p-3 rounded-xl surface-soft bg-[#181412] border border-[#2F2825] text-stone-200 text-main"></pre>
+              <div id="result-char-card" class="flex items-center gap-3 p-2.5 rounded-xl surface-soft bg-[#181412] border border-[#2F2825]"></div>
             </div>
 
+            <!-- Product Reference Card -->
+            <div class="surface-card bg-[#1C1816] border border-[#2F2825] rounded-2xl p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-display font-bold text-main text-stone-100 flex items-center gap-1.5">
+                  <i data-lucide="package" class="w-4 h-4 text-[#FF6338]"></i>
+                  รูปสินค้า (สำหรับแนบคู่ตัวละคร)
+                </span>
+                <button id="btn-download-prod-img" type="button" class="px-3 py-1.5 rounded-xl bg-[#FF6338] hover:bg-[#FF5222] text-stone-950 text-[11px] font-display font-bold flex items-center gap-1">
+                  <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                  บันทึกรูปสินค้า
+                </button>
+              </div>
+              <div id="result-prod-img-card" class="flex items-center gap-3 p-2.5 rounded-xl surface-soft bg-[#181412] border border-[#2F2825]"></div>
+            </div>
+          </div>
+
+          <!-- Quick Guide + Direct Links to Google Flow & Meta AI -->
+          <div class="surface-card bg-[#1C1816] border border-[#FF6338]/30 rounded-2xl p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <h3 class="font-display font-bold text-xs sm:text-sm text-[#FF6338]">วิธีใช้สร้างคลิปฟรี (3 ขั้นตอน)</h3>
+              <div class="flex items-center gap-2">
+                <a href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-[#25201D] surface-soft border border-[#3A322E] hover:border-[#FF6338] text-[11px] font-display font-semibold text-main text-stone-100 inline-flex items-center gap-1">
+                  <i data-lucide="external-link" class="w-3 h-3 text-[#FF6338]"></i>
+                  เปิด Google Flow
+                </a>
+                <a href="https://www.meta.ai" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-[#25201D] surface-soft border border-[#3A322E] hover:border-[#FF6338] text-[11px] font-display font-semibold text-main text-stone-100 inline-flex items-center gap-1">
+                  <i data-lucide="external-link" class="w-3 h-3 text-[#FF6338]"></i>
+                  เปิด Meta AI
+                </a>
+              </div>
+            </div>
+            <ol class="text-xs text-sub text-stone-300 space-y-1 list-decimal list-inside leading-relaxed">
+              <li>กด <strong>บันทึกรูปตัวละคร + รูปสินค้า</strong> ด้านบน แล้วไปที่ Flow (โหมด <strong>Ingredients to Video</strong>) หรือ Meta AI แนบทั้ง 2 รูป</li>
+              <li>กด <strong>คัดลอกช็อต 1</strong> ไปวางสร้างวิดีโอ แล้วทำทีละช็อตจนครบ เซฟไฟล์ลงเครื่องเป็น <strong>01, 02, 03</strong> เรียงไว้</li>
+              <li>สลับไปแท็บ <strong>รวมคลิป</strong> ด้านล่าง เลือกไฟล์ 01, 02, 03 พร้อมกันเพื่อรวมเป็นคลิปแนวตั้ง 9:16 พร้อมลงตะกร้า!</li>
+            </ol>
+          </div>
+
+          <!-- Version A / Version B Switcher matching video -->
+          <div class="grid grid-cols-2 gap-2 surface-card bg-[#1C1816] border border-[#2F2825] p-1.5 rounded-2xl">
+            <button id="btn-ver-a" type="button" class="py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm transition">
+              เวอร์ชัน A (ป้ายยาธรรมชาติ)
+            </button>
+            <button id="btn-ver-b" type="button" class="py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm transition">
+              เวอร์ชัน B (ฮุกแรง ปิดการขายไว)
+            </button>
+          </div>
+
+          <!-- Shot-by-Shot Cards (ช็อต 1, 2, 3...) -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display font-bold text-sm sm:text-base text-main text-stone-100 flex items-center gap-1.5">
+                <i data-lucide="film" class="w-4 h-4 text-[#FF6338]"></i>
+                Prompt แยกทีละช็อต (คัดลอกวางทีละช็อต → เซฟ 01, 02, 03)
+              </h3>
+              <button type="button" data-copy-target="result-shots-raw" class="copy-block-btn px-2.5 py-1 rounded-lg bg-[#25201D] surface-soft border border-[#3A322E] text-[11px] font-medium text-main text-stone-200 hover:border-[#FF6338]">
+                คัดลอกทั้งหมด
+              </button>
+            </div>
+            <div id="result-shot-cards" class="space-y-3"></div>
+            <pre id="result-shots-raw" class="hidden"></pre>
+          </div>
+
+          <!-- Voiceover Script + Reference Prompts + Caption -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <!-- Thai Voiceover Script -->
             <div class="surface-card bg-[#1C1816] border border-[#2F2825] rounded-2xl p-4 space-y-2.5">
               <div class="flex items-center justify-between">
                 <h3 class="font-display font-bold text-sm text-main text-stone-100 flex items-center gap-1.5">
                   <i data-lucide="mic" class="w-4 h-4 text-[#FF6338]"></i>
-                  บทพากย์ภาษาไทย (Voiceover Script)
+                  บทพูดไทยรวมทั้งคลิป
                 </h3>
                 <button type="button" data-copy-target="result-voice-script" class="copy-block-btn px-2.5 py-1 rounded-lg bg-[#25201D] surface-soft border border-[#3A322E] text-[11px] font-medium text-main text-stone-200 hover:border-[#FF6338]">
                   คัดลอก
                 </button>
               </div>
               <pre id="result-voice-script" class="whitespace-pre-wrap font-sans text-xs leading-relaxed p-3 rounded-xl surface-soft bg-[#181412] border border-[#2F2825] text-stone-200 text-main"></pre>
-            </div>
-
-            <!-- Scene-by-Scene Breakdown -->
-            <div class="surface-card bg-[#1C1816] border border-[#2F2825] rounded-2xl p-4 space-y-2.5">
-              <div class="flex items-center justify-between">
-                <h3 class="font-display font-bold text-sm text-main text-stone-100 flex items-center gap-1.5">
-                  <i data-lucide="layout-list" class="w-4 h-4 text-[#FF6338]"></i>
-                  ลำดับช็อตทีละฉาก (Shot List)
-                </h3>
-                <button type="button" data-copy-target="result-shots" class="copy-block-btn px-2.5 py-1 rounded-lg bg-[#25201D] surface-soft border border-[#3A322E] text-[11px] font-medium text-main text-stone-200 hover:border-[#FF6338]">
-                  คัดลอก
-                </button>
-              </div>
-              <pre id="result-shots" class="whitespace-pre-wrap font-sans text-xs leading-relaxed p-3 rounded-xl surface-soft bg-[#181412] border border-[#2F2825] text-stone-200 text-main"></pre>
             </div>
 
             <!-- Caption & Hashtags -->
@@ -526,6 +546,29 @@
               </div>
               <pre id="result-caption" class="whitespace-pre-wrap font-sans text-xs leading-relaxed p-3 rounded-xl surface-soft bg-[#181412] border border-[#2F2825] text-stone-200 text-main"></pre>
             </div>
+
+            <!-- Extra: Character & Product Prompt (Collapsible) -->
+            <details class="lg:col-span-2 surface-card bg-[#1C1816] border border-[#2F2825] rounded-2xl p-4">
+              <summary class="cursor-pointer font-display font-semibold text-xs sm:text-sm text-sub text-stone-300 hover:text-[#FF6338] select-none">
+                ดู Prompt สร้างภาพตัวละคร / ภาพสินค้าเพิ่มเติม (กรณีอยากเจนรูปใหม่ด้วย AI)
+              </summary>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-semibold text-[#FF6338]">Prompt รูปตัวละคร</span>
+                    <button type="button" data-copy-target="result-char-prompt" class="copy-block-btn px-2 py-0.5 rounded bg-[#25201D] surface-soft border border-[#3A322E] text-[10px] text-main text-stone-200">คัดลอก</button>
+                  </div>
+                  <pre id="result-char-prompt" class="whitespace-pre-wrap font-sans text-[11px] p-2.5 rounded-xl surface-soft bg-[#181412] border border-[#2F2825] text-stone-300 text-main"></pre>
+                </div>
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-semibold text-[#FF6338]">Prompt รูปสินค้า</span>
+                    <button type="button" data-copy-target="result-product-prompt" class="copy-block-btn px-2 py-0.5 rounded bg-[#25201D] surface-soft border border-[#3A322E] text-[10px] text-main text-stone-200">คัดลอก</button>
+                  </div>
+                  <pre id="result-product-prompt" class="whitespace-pre-wrap font-sans text-[11px] p-2.5 rounded-xl surface-soft bg-[#181412] border border-[#2F2825] text-stone-300 text-main"></pre>
+                </div>
+              </div>
+            </details>
           </div>
         </div>
       </section>
@@ -539,11 +582,11 @@
               <h3 class="font-display font-bold text-sm text-main text-stone-100">พรีวิวแนวตั้ง 9:16</h3>
               <span id="merge-status" class="text-[11px] text-sub text-stone-400">พร้อมใช้งาน</span>
             </div>
-            <div class="w-full max-w-[240px] aspect-[9/16] bg-black rounded-2xl overflow-hidden border border-[#352E2A] relative flex items-center justify-center">
-              <canvas id="merge-canvas" width="540" height="960" class="w-full h-full object-contain"></canvas>
+            <div class="w-full max-w-[230px] aspect-[9/16] bg-black rounded-2xl overflow-hidden border border-[#352E2A] relative flex items-center justify-center">
+              <canvas id="merge-canvas" width="720" height="1280" class="w-full h-full object-contain"></canvas>
               <div id="merge-placeholder" class="absolute inset-0 flex flex-col items-center justify-center text-stone-500 p-4 text-center pointer-events-none">
                 <i data-lucide="film" class="w-8 h-8 mb-2 opacity-60"></i>
-                <p class="text-xs">เพิ่มคลิปหลายช็อตเพื่อรวมเป็นวิดีโอแนวตั้ง 9:16</p>
+                <p class="text-xs">เลือกไฟล์ 01, 02, 03 จาก Flow / Meta AI เพื่อรวมเป็นวิดีโอ 9:16</p>
               </div>
             </div>
             <div class="w-full flex gap-2">
@@ -553,40 +596,56 @@
               </button>
               <button id="btn-export-merge" type="button" class="flex-1 py-2.5 rounded-xl bg-[#FF6338] hover:bg-[#FF5222] text-stone-950 text-xs font-display font-bold flex items-center justify-center gap-1.5">
                 <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                รวมและดาวน์โหลด
+                รวมและส่งออกวิดีโอ
               </button>
             </div>
-            <a id="merge-download-link" class="hidden w-full py-2 rounded-xl bg-emerald-600 text-white text-xs font-display font-bold text-center">
-              ดาวน์โหลดคลิป 9:16 ที่รวมเสร็จแล้ว (.webm)
+            <a id="merge-download-link" class="hidden w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-display font-bold text-center">
+              บันทึกวิดีโอลงเครื่อง (9:16)
             </a>
           </div>
 
-          <!-- Right: Clip List + Audio Upload -->
+          <!-- Right: Clip List + Export Settings + Audio -->
           <div class="md:col-span-7 space-y-4">
             <div class="surface-card bg-[#1C1816] border border-[#2F2825] rounded-2xl p-4 space-y-3">
-              <div class="flex items-center justify-between">
-                <h3 class="font-display font-bold text-sm text-main text-stone-100">1. เพิ่มคลิปวิดีโอ (หลายช็อต)</h3>
-                <label class="px-3 py-1.5 rounded-xl bg-[#FF6338] text-stone-950 text-xs font-display font-bold cursor-pointer inline-flex items-center gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-display font-bold text-sm text-main text-stone-100">1. เลือกคลิปจาก Flow / Meta AI</h3>
+                  <p class="text-[11px] text-sub text-stone-400">เลือกไฟล์ 01, 02, 03 พร้อมกันได้เลย ระบบจะเรียงลำดับตามชื่อไฟล์ให้อัตโนมัติ</p>
+                </div>
+                <label class="shrink-0 px-3 py-2 rounded-xl bg-[#FF6338] text-stone-950 text-xs font-display font-bold cursor-pointer inline-flex items-center gap-1.5">
                   <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                  เพิ่มคลิป
+                  เลือกไฟล์คลิป
                   <input id="merge-video-input" type="file" accept="video/*" multiple class="hidden" />
                 </label>
               </div>
               <div id="merge-clip-list" class="space-y-2 text-xs text-sub text-stone-400">
-                <p class="py-4 text-center border border-dashed border-[#352E2A] rounded-xl">ยังไม่มีคลิป — กด "+ เพิ่มคลิป" เพื่ออัปโหลดช็อตที่สร้างจาก AI</p>
+                <p class="py-5 text-center border border-dashed border-[#352E2A] rounded-xl">ยังไม่มีคลิป — กด "+ เลือกไฟล์คลิป" (เลือกหลายไฟล์พร้อมกันได้)</p>
               </div>
             </div>
 
+            <!-- Export Settings matching video (720x1280 vs Full HD 1080x1920 + Optional Audio) -->
             <div class="surface-card bg-[#1C1816] border border-[#2F2825] rounded-2xl p-4 space-y-3">
-              <div class="flex items-center justify-between">
-                <h3 class="font-display font-bold text-sm text-main text-stone-100">2. เสียงพากย์ / เพลงประกอบ (ไม่บังคับ)</h3>
-                <label class="px-3 py-1.5 rounded-xl bg-[#25201D] surface-soft border border-[#3A322E] text-xs font-display font-medium text-main text-stone-100 cursor-pointer inline-flex items-center gap-1.5">
+              <h3 class="font-display font-bold text-sm text-main text-stone-100">2. ตั้งค่าส่งออก (แนวตั้ง 9:16)</h3>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" data-res="720" class="merge-res-btn py-2.5 px-3 rounded-xl border text-xs font-display font-bold transition bg-[#FF6338]/15 border-[#FF6338] text-[#FF6338]">
+                  720×1280 (เร็ว · แนะนำ)
+                </button>
+                <button type="button" data-res="1080" class="merge-res-btn py-2.5 px-3 rounded-xl border text-xs font-display font-medium transition surface-soft bg-[#25201D] border-[#352E2A] text-main text-stone-300">
+                  Full HD 1080×1920
+                </button>
+              </div>
+
+              <div class="pt-2 border-t border-[#2F2825] border-line flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="text-xs font-medium text-main text-stone-200">เสียงพากย์แยก (ไม่บังคับ — สำหรับตอนพากย์แยกทีหลัง)</p>
+                  <p id="merge-audio-info" class="text-[11px] text-sub text-stone-400 truncate">ใช้เสียงพูดเดิมจากคลิปวิดีโอ</p>
+                </div>
+                <label class="shrink-0 px-3 py-1.5 rounded-xl bg-[#25201D] surface-soft border border-[#3A322E] hover:border-[#FF6338] text-xs font-display font-medium text-main text-stone-100 cursor-pointer inline-flex items-center gap-1.5">
                   <i data-lucide="music" class="w-3.5 h-3.5 text-[#FF6338]"></i>
-                  เลือกไฟล์เสียง
+                  + เพิ่มไฟล์เสียง
                   <input id="merge-audio-input" type="file" accept="audio/*" class="hidden" />
                 </label>
               </div>
-              <div id="merge-audio-info" class="text-xs text-sub text-stone-400">ยังไม่ได้เลือกไฟล์เสียง (จะใช้เสียงเดิมจากคลิปวิดีโอ)</div>
             </div>
           </div>
         </div>
@@ -634,20 +693,26 @@
 
   <!-- ==================== MODALS ==================== -->
 
-  <!-- 1. Affiliate ID Modal -->
+  <!-- 1. Site Name & Affiliate ID Modal -->
   <div id="aff-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="surface-card bg-[#1C1816] border border-[#352E2A] rounded-2xl max-w-sm w-full p-5 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="font-display font-bold text-base text-main text-stone-100">ตั้งค่ารหัส Shopee Affiliate</h3>
+        <h3 class="font-display font-bold text-base text-main text-stone-100">ตั้งค่าชื่อเว็บ & รหัส Affiliate</h3>
         <button id="btn-close-aff-modal" type="button" class="text-stone-400 hover:text-stone-200"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
-      <div class="space-y-2">
-        <label class="block text-xs text-sub text-stone-400">รหัส Affiliate ID ของคุณ</label>
-        <input id="aff-id-input" type="text" value="15324780001" class="w-full border rounded-xl px-3.5 py-2.5 text-sm font-bold outline-none focus:border-[#FF6338]" />
-        <p class="text-[11px] text-sub text-stone-400">ลิงก์สินค้าทั้งหมดในเว็บจะถูกผูกรหัสนี้ให้อัตโนมัติ</p>
+      <div class="space-y-3">
+        <div class="space-y-1.5">
+          <label class="block text-xs text-sub text-stone-400">ชื่อเว็บไซต์ของคุณ</label>
+          <input id="site-name-input" type="text" value="AffClip Studio" placeholder="เช่น ป้ายยา Studio, คลิปขายดี..." class="w-full border rounded-xl px-3.5 py-2.5 text-sm font-bold outline-none focus:border-[#FF6338]" />
+        </div>
+        <div class="space-y-1.5">
+          <label class="block text-xs text-sub text-stone-400">รหัส Shopee Affiliate ID</label>
+          <input id="aff-id-input" type="text" value="15324780001" class="w-full border rounded-xl px-3.5 py-2.5 text-sm font-bold outline-none focus:border-[#FF6338]" />
+          <p class="text-[11px] text-sub text-stone-400">ลิงก์สินค้าทั้งหมดในเว็บจะถูกผูกรหัสนี้ให้อัตโนมัติ</p>
+        </div>
       </div>
       <button id="btn-save-aff-id" type="button" class="w-full py-2.5 rounded-xl bg-[#FF6338] hover:bg-[#FF5222] text-stone-950 font-display font-bold text-sm">
-        บันทึกรหัส Affiliate
+        บันทึกการตั้งค่า
       </button>
     </div>
   </div>
@@ -660,7 +725,6 @@
         <button id="btn-close-csv-modal" type="button" class="text-stone-400 hover:text-stone-200"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
 
-      <!-- Large CSV Streaming Upload -->
       <div class="space-y-2">
         <p class="text-xs font-semibold text-main text-stone-200">1. อัปโหลดไฟล์ Shopee Product Feed (.csv)</p>
         <p class="text-[11px] text-sub text-stone-400">รองรับไฟล์ใหญ่หลายร้อย MB — อ่านทีละส่วนไม่ค้าง คัดเฉพาะ Top 50 ขายดีและจำไว้ในเครื่อง</p>
@@ -680,21 +744,19 @@
         </div>
       </div>
 
-      <!-- Auto-Feed JSON URL (GitHub Actions) -->
       <div class="pt-3 border-t border-[#2F2825] border-line space-y-2">
         <p class="text-xs font-semibold text-main text-stone-200 flex items-center gap-1.5">
           <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-[#FF6338]"></i>
           2. เชื่อมลิงก์ Feed อัปเดตทุกวัน (products.json)
         </p>
         <div class="flex gap-1.5">
-          <input id="feed-json-url-input" type="url" placeholder="https://username.github.io/.../products.json" class="flex-1 border rounded-xl px-3 py-2 text-xs outline-none" />
+          <input id="feed-json-url-input" type="url" placeholder="https://nakanpin-gif.github.io/affclip/products.json" class="flex-1 border rounded-xl px-3 py-2 text-xs outline-none" />
           <button id="btn-sync-feed-url" type="button" class="shrink-0 px-3 py-2 rounded-xl bg-[#FF6338] text-stone-950 font-display font-bold text-xs">
             ดึงข้อมูล
           </button>
         </div>
       </div>
 
-      <!-- Mini JSON Sync across devices -->
       <div class="pt-3 border-t border-[#2F2825] border-line space-y-2">
         <p class="text-xs font-semibold text-main text-stone-200">3. ซิงก์ไฟล์จิ๋ว Top 50 ข้ามเครื่อง (คอม ⇄ มือถือ)</p>
         <div class="grid grid-cols-2 gap-2">
@@ -708,7 +770,6 @@
         </div>
       </div>
 
-      <!-- Reset to Demo -->
       <div class="pt-2 flex justify-end">
         <button id="btn-reset-demo" type="button" class="text-[11px] text-sub text-stone-400 hover:text-rose-400 underline">
           รีเซ็ตกลับเป็นสินค้าตัวอย่าง 50 รายการ
@@ -780,12 +841,12 @@
         <h3 class="font-display font-bold text-base text-main text-stone-100">บันทึกชุดตั้งค่าสตูดิโอ</h3>
         <button id="btn-close-preset-modal" type="button" class="text-stone-400 hover:text-stone-200"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
-      <input id="preset-name-input" type="text" placeholder="เช่น รีวิวสกินแคร์ 15 วิ เห็นแค่มือ" class="w-full border rounded-xl px-3.5 py-2.5 text-xs outline-none focus:border-[#FF6338]" />
+      <input id="preset-name-input" type="text" placeholder="เช่น แพรว รีวิวสกินแคร์ 20 วิ" class="w-full border rounded-xl px-3.5 py-2.5 text-xs outline-none focus:border-[#FF6338]" />
       <button id="btn-confirm-save-preset" type="button" class="w-full py-2.5 rounded-xl bg-[#FF6338] text-stone-950 font-display font-bold text-sm">บันทึกชุดตั้งค่า</button>
     </div>
   </div>
 
-  <!-- 6. Custom Confirm Modal (No browser confirm/alert) -->
+  <!-- 6. Custom Confirm Modal -->
   <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="surface-card bg-[#1C1816] border border-[#352E2A] rounded-2xl max-w-xs w-full p-5 space-y-4 text-center">
       <p id="confirm-message" class="text-sm font-medium text-main text-stone-100"></p>
@@ -805,6 +866,7 @@
   <script>
     const STORAGE_KEYS = {
       AFF_ID: 'affclip_affiliate_id',
+      SITE_NAME: 'affclip_site_name',
       PRESETS: 'affclip_studio_presets',
       HISTORY: 'affclip_prompt_history',
       PRODUCTS: 'affclip_imported_products',
@@ -814,6 +876,7 @@
       GEMINI_KEY: 'affclip_gemini_api_key'
     };
 
+    const DEFAULT_SITE_NAME = 'AffClip Studio';
     const DEFAULT_AFF_ID = '15324780001';
 
     const CATEGORIES = [
@@ -828,35 +891,92 @@
       { id: 'trust', label: 'น่าเชื่อถือ' }
     ];
 
+    // 12 Video Styles matching Ploysri Studio video
     const VIDEO_STYLES = [
-      { id: 'ป้ายยาเพื่อน', desc: 'เล่าเหมือนเพื่อนสนิทบอกต่อ' },
-      { id: 'แกะกล่อง ASMR', desc: 'เสียงชัด ซูมเนื้อสัมผัส' },
-      { id: 'แก้ปัญหาตรงจุด', desc: 'เปิดด้วยปัญหา ปิดด้วยทางออก' },
-      { id: 'Before / After', desc: 'เทียบให้เห็นผลต่างชัดเจน' },
-      { id: 'รีวิวจริงไม่จกตา', desc: 'ตรงไปตรงมา เน้นความน่าเชื่อถือ' },
-      { id: 'จัดอันดับ Top 3', desc: 'หยิบจุดเด่น 3 ข้อมาเรียง' },
-      { id: 'POV ใช้งานจริง', desc: 'มุมมองสายตาคนใช้จริง' },
-      { id: 'แฟลชเซลล์ด่วน', desc: 'กระตุ้นรีบกดก่อนหมดโปร' },
-      { id: 'Storytelling', desc: 'เล่าเรื่องสั้นอินๆ ก่อนเฉลยของ' },
-      { id: 'มินิมอลคลีนๆ', desc: 'โทนเกาหลี แสงธรรมชาติละมุน' },
-      { id: 'ทดสอบความทน', desc: 'เทสต์กันน้ำ คุมมัน หรือความแข็งแรง' },
-      { id: 'บอกต่อของถูกและดี', desc: 'เน้นความคุ้มค่า ราคาหลักสิบ-ร้อย' }
+      { id: 'UGC รีวิวแบบลงมือ', desc: 'ถือใช้จริงเหมือนคนซื้อรีวิวเอง' },
+      { id: 'กล่องสินค้า', desc: 'โฟกัสแพ็กเกจ ซูมเนื้อสินค้า' },
+      { id: 'ตลกน่ารัก', desc: 'สนุกเป็นกันเอง หยุดนิ้วดู' },
+      { id: 'ขายตรง', desc: 'บอกจุดเด่น+ราคาตรงไปตรงมา' },
+      { id: 'ขายแบบไม่ขาย', desc: 'เล่าชีวิตประจำวันแล้วป้ายยาเนียนๆ' },
+      { id: 'ให้ความรู้', desc: 'แชร์ทริกก่อนแนะนำสินค้า' },
+      { id: 'แกะกล่อง', desc: 'Unbox ตื่นเต้น เห็นของจริงชัดๆ' },
+      { id: 'ก่อน-หลัง', desc: 'เทียบ Before/After เห็นผลชัด' },
+      { id: 'เปรียบเทียบ', desc: 'เทียบให้เห็นว่าทำไมตัวนี้คุ้มกว่า' },
+      { id: 'ASMR', desc: 'เสียงแกะ เสียงสัมผัส ละมุนชัด' },
+      { id: 'ไลฟ์สด', desc: 'ฟีลแม่ค้าไลฟ์สดป้ายยาเร่งด่วน' },
+      { id: 'สถานการณ์สมมติ', desc: 'เปิดด้วยปัญหาเจอจริงแล้วแก้ด้วยของนี้' }
+    ];
+
+    // 4 Quick Duration Options matching video (15 / 20 / 30 / 60s)
+    const DURATION_OPTIONS = [
+      { sec: 15, shots: 3, label: '15 วิ' },
+      { sec: 20, shots: 3, label: '20 วิ' },
+      { sec: 30, shots: 5, label: '30 วิ' },
+      { sec: 60, shots: 9, label: '60 วิ' }
+    ];
+
+    // Speaker Origin / Subtitle Mode matching video
+    const SPEAKER_ORIGINS = [
+      { id: 'คนไทย', prompt: 'Thai speaker speaking natural casual Thai language' },
+      { id: 'ต่างชาติ (ฝรั่ง)', prompt: 'Western creator speaking natural Thai with friendly accent' },
+      { id: 'ต่างชาติ (เอเชีย)', prompt: 'East Asian creator speaking clear friendly Thai' },
+      { id: 'ไม่พากย์ ใช้ซับ', prompt: 'Silent visual demonstration with ambient sound only, no spoken dialogue' }
     ];
 
     const VOICE_STYLES = [
-      'เสียงผู้หญิงสดใสเป็นกันเอง',
-      'เสียงผู้หญิงนุ่มนวลน่าเชื่อถือ',
-      'เสียงผู้ชายสนุกกระฉับกระเฉง',
-      'เสียงกระซิบ ASMR เบาๆ',
-      'ไม่พากย์ (ใช้ซับไตเติล + เพลง)'
+      'สดใสเป็นกันเองเหมือนเพื่อน',
+      'นุ่มนวลสุภาพน่าเชื่อถือ',
+      'กระฉับกระเฉงปิดการขายไว',
+      'กระซิบ ASMR นุ่มๆ'
     ];
 
+    // 10 Built-in Characters to Lock Face (with crisp SVG portrait generator so user can save PNG!)
     const CHAR_PRESETS = [
-      { id: 'thai-female', label: 'สาวไทยวัยทำงาน', desc: 'Young Thai woman, natural makeup, warm friendly smile, bright modern Thai condo' },
-      { id: 'thai-male', label: 'หนุ่มไทยสายแกดเจ็ต', desc: 'Young Thai man, casual minimal t-shirt, clean desk setup with soft RGB lighting' },
-      { id: 'foreign-ugc', label: 'ครีเอเตอร์ต่างชาติ', desc: 'Western UGC creator, sunny aesthetic room, authentic lifestyle vibe' },
-      { id: 'hands-only', label: 'เห็นแค่มือ (POV)', desc: 'Close-up clean aesthetic hands holding and demonstrating the product on a minimal table, no face shown' }
+      { id: 'prae', name: 'แพรว', role: 'สาวออฟฟิศ', gender: 'female', age: '26', bg: '#FFE4D6', hair: '#2C1E1A', skin: '#F4C7A9', outfit: '#FF6338', desc: '26-year-old Thai office woman named Prae, soft warm smile, natural everyday makeup, shoulder-length dark brown hair, smart-casual blouse' },
+      { id: 'preem', name: 'พรีม', role: 'นักศึกษา', gender: 'female', age: '21', bg: '#FCE7F3', hair: '#3B2318', skin: '#F7D2BA', outfit: '#EC4899', desc: '21-year-old cheerful Thai university girl named Preem, bright eyes, light Korean makeup, sleek dark hair with soft bangs, cute pastel cardigan' },
+      { id: 'noon', name: 'นุ่น', role: 'สายบิวตี้', gender: 'female', age: '27', bg: '#FEF3C7', hair: '#4A2B1D', skin: '#F5CBB0', outfit: '#D97706', desc: '27-year-old Thai beauty influencer named Noon, glowing glass skin, neat wavy chestnut hair, elegant minimal beige top' },
+      { id: 'mild', name: 'มายด์', role: 'แม่บ้านยุคใหม่', gender: 'female', age: '32', bg: '#DCFCE7', hair: '#261A16', skin: '#ECC0A0', outfit: '#16A34A', desc: '32-year-old warm friendly Thai homemaker named Mild, neat low ponytail, trustworthy smile, clean linen home shirt' },
+      { id: 'ploy', name: 'พลอย', role: 'สายรีวิว', gender: 'female', age: '25', bg: '#E0E7FF', hair: '#1E1B18', skin: '#F4C9AD', outfit: '#4F46E5', desc: '25-year-old energetic Thai UGC reviewer named Ploy, expressive face, trendy casual t-shirt, authentic smartphone creator vibe' },
+      { id: 'bow', name: 'โบว์', role: 'สายแฟชั่น', gender: 'female', age: '24', bg: '#F3E8FF', hair: '#5C3A21', skin: '#F6CEB2', outfit: '#9333EA', desc: '24-year-old stylish Thai fashion creator named Bow, chic warm brown hair, gold hoop earrings, modern minimalist outfit' },
+      { id: 'beam', name: 'บีม', role: 'สายแกดเจ็ต', gender: 'male', age: '27', bg: '#DBEAFE', hair: '#1F242D', skin: '#E7B998', outfit: '#2563EB', desc: '27-year-old Thai tech reviewer man named Beam, neat short black hair, clean casual crew-neck t-shirt, friendly confident smile' },
+      { id: 'tae', name: 'เต้', role: 'หนุ่มออฟฟิศ', gender: 'male', age: '30', bg: '#CCFBF1', hair: '#22201E', skin: '#E2B290', outfit: '#0D9488', desc: '30-year-old Thai office guy named Tae, clean-cut hairstyle, trustworthy expression, crisp casual button-down shirt' },
+      { id: 'james', name: 'เจมส์', role: 'สายฟิตเนส', gender: 'male', age: '28', bg: '#FEE2E2', hair: '#1B1918', skin: '#D9A480', outfit: '#DC2626', desc: '28-year-old athletic Thai man named James, energetic healthy look, short styled dark hair, clean sporty athleisure top' },
+      { id: 'earth', name: 'เอิร์ธ', role: 'สายไอที', gender: 'male', age: '24', bg: '#F1F5F9', hair: '#27272A', skin: '#EBBF9E', outfit: '#475569', desc: '24-year-old friendly Thai creator named Earth, light stylish glasses, neat dark hair, minimalist dark hoodie' }
     ];
+
+    function buildCharacterSvgDataUrl(ch) {
+      const isFemale = ch.gender === 'female';
+      const hairBack = isFemale
+        ? `<path d="M52 108 C52 48, 188 48, 188 108 L194 195 C175 205, 65 205, 46 195 Z" fill="${ch.hair}" />`
+        : `<path d="M62 102 C62 52, 178 52, 178 102 Z" fill="${ch.hair}" />`;
+      const bangs = isFemale
+        ? `<path d="M64 96 C82 68, 158 68, 176 96 C154 84, 134 86, 120 92 C104 84, 82 86, 64 96 Z" fill="${ch.hair}" />`
+        : `<path d="M68 92 C86 64, 154 64, 172 92 C154 78, 88 78, 68 92 Z" fill="${ch.hair}" />`;
+      const glasses = ch.id === 'earth'
+        ? `<rect x="82" y="114" width="32" height="22" rx="7" fill="none" stroke="#1E293B" stroke-width="3.5"/><rect x="126" y="114" width="32" height="22" rx="7" fill="none" stroke="#1E293B" stroke-width="3.5"/><line x1="114" y1="124" x2="126" y2="124" stroke="#1E293B" stroke-width="3.5"/>`
+        : '';
+
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+          <rect width="240" height="240" fill="${ch.bg}" />
+          <circle cx="120" cy="120" r="108" fill="#FFFFFF" fill-opacity="0.28" />
+          ${hairBack}
+          <path d="M44 240 C52 192, 86 178, 120 178 C154 178, 188 192, 196 240 Z" fill="${ch.outfit}" />
+          <rect x="103" y="156" width="34" height="32" rx="14" fill="${ch.skin}" />
+          <ellipse cx="120" cy="120" rx="52" ry="58" fill="${ch.skin}" />
+          ${bangs}
+          <circle cx="98" cy="124" r="5" fill="#1F1917" />
+          <circle cx="142" cy="124" r="5" fill="#1F1917" />
+          <circle cx="100" cy="122" r="1.6" fill="#FFFFFF" />
+          <circle cx="144" cy="122" r="1.6" fill="#FFFFFF" />
+          <ellipse cx="86" cy="138" rx="8" ry="4.5" fill="#F87171" fill-opacity="0.32" />
+          <ellipse cx="154" cy="138" rx="8" ry="4.5" fill="#F87171" fill-opacity="0.32" />
+          <path d="M105 148 Q120 160 135 148" fill="none" stroke="#8C4A32" stroke-width="3.5" stroke-linecap="round" />
+          ${glasses}
+        </svg>
+      `.trim();
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
 
     // Generate 50 realistic Thai Shopee demo products
     function buildDemoProducts() {
@@ -891,11 +1011,11 @@
       const list = [];
       for (let i = 0; i < 50; i++) {
         const base = seeds[i % seeds.length];
-        const isSecondRound = i >= seeds.length;
-        const price = isSecondRound ? Math.max(49, Math.round(base[2] * 0.88)) : base[2];
-        const origPrice = isSecondRound ? Math.round(base[3] * 0.92) : base[3];
-        const sold = isSecondRound ? Math.max(1200, Math.round(base[4] * 0.42)) : base[4];
-        const name = isSecondRound ? `${base[0]} (แพ็คโปรสุดคุ้ม)` : base[0];
+        const isSecond = i >= seeds.length;
+        const price = isSecond ? Math.max(49, Math.round(base[2] * 0.88)) : base[2];
+        const origPrice = isSecond ? Math.round(base[3] * 0.92) : base[3];
+        const sold = isSecond ? Math.max(1200, Math.round(base[4] * 0.42)) : base[4];
+        const name = isSecond ? `${base[0]} (แพ็คโปรสุดคุ้ม)` : base[0];
         list.push({
           id: `demo_${i + 1}`,
           rank: i + 1,
@@ -919,6 +1039,7 @@
     const state = {
       activeTab: 'products',
       affiliateId: DEFAULT_AFF_ID,
+      siteName: DEFAULT_SITE_NAME,
       products: buildDemoProducts(),
       isCustomFeed: false,
       feedMeta: {
@@ -931,22 +1052,24 @@
       limit: 10,
       selectedProduct: null,
       studio: {
-        style: 'ป้ายยาเพื่อน',
-        duration: 15,
+        style: 'UGC รีวิวแบบลงมือ',
+        duration: 20,
+        speakerOrigin: 'คนไทย',
         voice: VOICE_STYLES[0],
-        charMode: 'none',
-        charPreset: 'hands-only',
+        charMode: 'preset', // 'none' | 'preset' | 'upload'
+        charPresetId: 'prae',
         charUploadName: '',
         charUploadDataUrl: '',
-        gender: 'หญิง',
-        age: '25-35 ปี',
         framing: 'ครึ่งตัวบน (Medium Shot)',
+        setting: 'ห้องคอนโดแสงธรรมชาติอบอุ่น',
         customNote: ''
       },
       presets: [],
       history: [],
       currentResult: null,
+      activeVersion: 'A', // 'A' or 'B'
       mergeClips: [],
+      mergeResolution: 720, // 720 or 1080
       mergeAudioFile: null,
       confirmCallback: null
     };
@@ -1003,7 +1126,6 @@
       document.getElementById('confirm-modal').classList.remove('hidden');
     }
 
-    // Resilient product image HTML with proxy fallback + emoji fallback
     function renderProductThumbHtml(p, sizeClass = 'w-20 h-20') {
       const emoji = escapeHtml(p.emoji || '🛍️');
       if (p.imageUrl && p.imageUrl.startsWith('http')) {
@@ -1036,7 +1158,7 @@
       const orig = img.dataset.orig || img.src;
       if (retry === 0 && orig.startsWith('http')) {
         img.dataset.retry = '1';
-        img.src = `https://wsrv.nl/?url=${encodeURIComponent(orig)}&w=320&output=webp`;
+        img.src = `https://wsrv.nl/?url=${encodeURIComponent(orig)}&w=360&output=webp`;
         return;
       }
       img.classList.add('hidden');
@@ -1047,6 +1169,9 @@
     // ==================== PERSISTENCE ====================
     function loadPersistedState() {
       try {
+        const siteName = localStorage.getItem(STORAGE_KEYS.SITE_NAME);
+        if (siteName && siteName.trim()) state.siteName = siteName.trim();
+
         const aff = localStorage.getItem(STORAGE_KEYS.AFF_ID);
         if (aff && aff.trim()) state.affiliateId = aff.trim();
 
@@ -1072,10 +1197,15 @@
       }
 
       state.selectedProduct = state.products[0] || null;
-      syncAffIdUI();
+      syncBrandAndAffUI();
     }
 
-    function syncAffIdUI() {
+    function syncBrandAndAffUI() {
+      const cleanName = (state.siteName || DEFAULT_SITE_NAME).trim() || DEFAULT_SITE_NAME;
+      document.getElementById('header-site-name').textContent = cleanName;
+      document.getElementById('site-name-input').value = cleanName;
+      document.title = `${cleanName} — สินค้าขายดี → ลิงก์ → prompt คลิป`;
+
       document.getElementById('header-aff-id').textContent = state.affiliateId;
       document.getElementById('banner-aff-id').textContent = state.affiliateId;
       document.getElementById('aff-id-input').value = state.affiliateId;
@@ -1084,9 +1214,9 @@
     // ==================== NAVIGATION ====================
     window.switchTab = function (tabId) {
       state.activeTab = tabId;
-      document.querySelectorAll('.tab-panel').forEach(el => {
-        el.classList.toggle('active', el.id === `tab-${tabId}`);
-      });
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById(`tab-${tabId}`);
+      if (target) target.classList.add('active');
 
       document.querySelectorAll('.nav-btn-top').forEach(btn => {
         const active = btn.dataset.tab === tabId;
@@ -1215,15 +1345,12 @@
 
           return `
             <article class="surface-card bg-[#1C1816] border border-[#2F2825] hover:border-[#463B36] rounded-2xl p-3.5 flex gap-3 transition">
-              <!-- Gold Rank Number -->
               <div class="w-6 shrink-0 pt-1 text-center font-display font-bold text-sm ${rank <= 3 ? 'text-amber-400' : 'text-stone-400'}">
                 ${rank}
               </div>
 
-              <!-- Product Thumbnail -->
               ${renderProductThumbHtml(p, 'w-20 h-20 sm:w-24 sm:h-24')}
 
-              <!-- Details -->
               <div class="flex-1 min-w-0 flex flex-col justify-between space-y-2">
                 <div>
                   <h3 class="text-xs sm:text-sm font-medium leading-snug text-main text-stone-100 line-clamp-2">
@@ -1256,7 +1383,6 @@
                   </div>
                 </div>
 
-                <!-- 3 Action Buttons matching reference -->
                 <div class="flex items-center gap-1.5 pt-1">
                   <button type="button" data-action="copy-link" data-id="${escapeHtml(p.id)}" class="prod-act-btn px-2.5 py-1.5 rounded-xl bg-[#25201D] surface-soft border border-[#3A322E] hover:border-[#FF6338] text-[11px] font-display font-medium text-main text-stone-200 flex items-center gap-1 transition">
                     <i data-lucide="link-2" class="w-3 h-3"></i>
@@ -1275,7 +1401,6 @@
         }).join('');
       }
 
-      // Bind card action buttons
       grid.querySelectorAll('.prod-act-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const prod = state.products.find(x => x.id === btn.dataset.id);
@@ -1291,7 +1416,6 @@
         });
       });
 
-      // Toggle 10 / 50 button
       const expandWrap = document.getElementById('expand-wrap');
       const expandBtn = document.getElementById('btn-toggle-limit');
       if (filtered.length <= 10) {
@@ -1341,6 +1465,36 @@
     }
 
     // ==================== TAB 2: STUDIO ====================
+    function getActiveCharacterInfo() {
+      const st = state.studio;
+      if (st.charMode === 'none') {
+        return {
+          mode: 'none',
+          name: 'ไม่เลือกหน้า (มือ/สินค้า)',
+          role: 'โฟกัสมือถือสินค้า (POV)',
+          avatarUrl: '',
+          promptDesc: 'No human face shown, clean aesthetic POV hands demonstrating and holding the product cleanly'
+        };
+      }
+      if (st.charMode === 'upload' && st.charUploadDataUrl) {
+        return {
+          mode: 'upload',
+          name: st.charUploadName || 'รูปที่อัปโหลดเอง',
+          role: 'ล็อกหน้าจากรูปของคุณ',
+          avatarUrl: st.charUploadDataUrl,
+          promptDesc: `Same person as in the uploaded reference portrait (${st.charUploadName || 'user_avatar'}), consistent face, hair, and identity across every shot`
+        };
+      }
+      const ch = CHAR_PRESETS.find(c => c.id === st.charPresetId) || CHAR_PRESETS[0];
+      return {
+        mode: 'preset',
+        name: ch.name,
+        role: `${ch.role} · อายุ ${ch.age} ปี`,
+        avatarUrl: buildCharacterSvgDataUrl(ch),
+        promptDesc: `${ch.desc}, maintaining exact same face, hairstyle, and outfit across all shots`
+      };
+    }
+
     function renderStudio() {
       const p = state.selectedProduct || state.products[0];
       state.selectedProduct = p;
@@ -1363,6 +1517,7 @@
       }
 
       // 12 Video Styles
+      document.getElementById('selected-style-badge').textContent = state.studio.style;
       const styleGrid = document.getElementById('style-grid');
       styleGrid.innerHTML = VIDEO_STYLES.map(s => {
         const active = state.studio.style === s.id;
@@ -1381,7 +1536,50 @@
       styleGrid.querySelectorAll('.style-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.studio.style = btn.dataset.style;
-          document.getElementById('selected-style-badge').textContent = state.studio.style;
+          renderStudio();
+        });
+      });
+
+      // Duration Pills (15 / 20 / 30 / 60s)
+      const durObj = DURATION_OPTIONS.find(d => d.sec === state.studio.duration) || DURATION_OPTIONS[1];
+      document.getElementById('duration-shot-hint').textContent = `${durObj.shots} ช็อต · ช็อตละ ~6–7 วิ`;
+      const durWrap = document.getElementById('duration-pills');
+      durWrap.innerHTML = DURATION_OPTIONS.map(d => {
+        const active = state.studio.duration === d.sec;
+        return `
+          <button type="button" data-dur="${d.sec}" class="dur-btn py-2.5 rounded-xl border font-display text-xs sm:text-sm transition ${
+            active
+              ? 'bg-[#FF6338] border-[#FF6338] text-stone-950 font-bold'
+              : 'surface-soft bg-[#25201D] border-[#352E2A] text-main text-stone-200 hover:border-[#FF6338]'
+          }">
+            ${d.label}
+          </button>
+        `;
+      }).join('');
+      durWrap.querySelectorAll('.dur-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.studio.duration = Number(btn.dataset.dur);
+          renderStudio();
+        });
+      });
+
+      // Speaker Origin Pills
+      const originWrap = document.getElementById('speaker-origin-pills');
+      originWrap.innerHTML = SPEAKER_ORIGINS.map(o => {
+        const active = state.studio.speakerOrigin === o.id;
+        return `
+          <button type="button" data-origin="${o.id}" class="origin-btn py-2 px-2 rounded-xl border text-[11px] font-display transition ${
+            active
+              ? 'bg-[#FF6338]/15 border-[#FF6338] text-[#FF6338] font-bold'
+              : 'surface-soft bg-[#25201D] border-[#352E2A] text-main text-stone-300 hover:border-[#FF6338]'
+          }">
+            ${o.id}
+          </button>
+        `;
+      }).join('');
+      originWrap.querySelectorAll('.origin-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.studio.speakerOrigin = btn.dataset.origin;
           renderStudio();
         });
       });
@@ -1400,7 +1598,6 @@
           </button>
         `;
       }).join('');
-
       voiceGrid.querySelectorAll('.voice-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.studio.voice = btn.dataset.voice;
@@ -1408,45 +1605,89 @@
         });
       });
 
-      // Character Mode Buttons
-      document.querySelectorAll('.char-mode-btn').forEach(btn => {
-        const active = state.studio.charMode === btn.dataset.charmode;
-        btn.className = active
-          ? 'char-mode-btn py-2 px-2 rounded-xl border text-xs font-display font-bold transition bg-[#FF6338] text-stone-950 border-[#FF6338]'
-          : 'char-mode-btn py-2 px-2 rounded-xl border text-xs font-display font-medium transition surface-soft bg-[#25201D] text-main text-stone-300 border-[#352E2A]';
-      });
+      // Character Carousel (No Face + Upload + 10 Presets)
+      const carousel = document.getElementById('char-carousel');
+      const noneActive = state.studio.charMode === 'none';
+      const uploadActive = state.studio.charMode === 'upload';
 
-      document.getElementById('char-preset-box').classList.toggle('hidden', state.studio.charMode !== 'preset');
-      document.getElementById('char-upload-box').classList.toggle('hidden', state.studio.charMode !== 'upload');
+      let html = `
+        <button type="button" data-cmode="none" class="char-card shrink-0 w-24 p-2 rounded-xl border flex flex-col items-center justify-center text-center gap-1.5 transition ${
+          noneActive ? 'bg-[#FF6338]/15 border-[#FF6338]' : 'surface-soft bg-[#25201D] border-[#352E2A] hover:border-[#FF6338]'
+        }">
+          <div class="w-12 h-12 rounded-full bg-[#181412] border border-[#3A322E] flex items-center justify-center">
+            <i data-lucide="hand" class="w-5 h-5 text-[#FF6338]"></i>
+          </div>
+          <div class="leading-tight">
+            <span class="block text-[11px] font-display font-bold text-main text-stone-100">ไม่เลือกหน้า</span>
+            <span class="block text-[9px] text-sub text-stone-400">มือ/สินค้า</span>
+          </div>
+        </button>
 
-      // Character Presets
-      const cpGrid = document.getElementById('char-preset-grid');
-      cpGrid.innerHTML = CHAR_PRESETS.map(cp => {
-        const active = state.studio.charPreset === cp.id;
+        <button type="button" data-cmode="upload" class="char-card shrink-0 w-24 p-2 rounded-xl border flex flex-col items-center justify-center text-center gap-1.5 transition ${
+          uploadActive ? 'bg-[#FF6338]/15 border-[#FF6338]' : 'surface-soft bg-[#25201D] border-[#352E2A] hover:border-[#FF6338]'
+        }">
+          ${state.studio.charUploadDataUrl
+            ? `<img src="${state.studio.charUploadDataUrl}" alt="Upload" class="w-12 h-12 rounded-full object-cover border border-[#FF6338]" />`
+            : `<div class="w-12 h-12 rounded-full bg-[#181412] border border-dashed border-[#FF6338]/60 flex items-center justify-center"><i data-lucide="upload" class="w-5 h-5 text-[#FF6338]"></i></div>`
+          }
+          <div class="leading-tight">
+            <span class="block text-[11px] font-display font-bold text-main text-stone-100">อัปโหลดภาพ</span>
+            <span class="block text-[9px] text-sub text-stone-400">รูปตัวเอง</span>
+          </div>
+        </button>
+      `;
+
+      html += CHAR_PRESETS.map(ch => {
+        const active = state.studio.charMode === 'preset' && state.studio.charPresetId === ch.id;
         return `
-          <button type="button" data-cp="${cp.id}" class="cp-btn p-2 rounded-xl border text-xs font-display text-left transition ${
-            active
-              ? 'bg-[#FF6338]/15 border-[#FF6338] text-[#FF6338] font-semibold'
-              : 'surface-soft bg-[#25201D] border-[#352E2A] text-main text-stone-300'
+          <button type="button" data-cmode="preset" data-cid="${ch.id}" class="char-card shrink-0 w-24 p-2 rounded-xl border flex flex-col items-center justify-center text-center gap-1.5 transition ${
+            active ? 'bg-[#FF6338]/15 border-[#FF6338]' : 'surface-soft bg-[#25201D] border-[#352E2A] hover:border-[#FF6338]'
           }">
-            ${cp.label}
+            <img src="${buildCharacterSvgDataUrl(ch)}" alt="${ch.name}" class="w-12 h-12 rounded-full object-cover border ${active ? 'border-[#FF6338]' : 'border-[#3A322E]'}" />
+            <div class="leading-tight">
+              <span class="block text-[11px] font-display font-bold text-main text-stone-100">${ch.name}</span>
+              <span class="block text-[9px] text-sub text-stone-400 truncate max-w-[78px]">${ch.role}</span>
+            </div>
           </button>
         `;
       }).join('');
 
-      cpGrid.querySelectorAll('.cp-btn').forEach(btn => {
+      carousel.innerHTML = html;
+
+      carousel.querySelectorAll('.char-card').forEach(btn => {
         btn.addEventListener('click', () => {
-          state.studio.charPreset = btn.dataset.cp;
-          renderStudio();
+          const mode = btn.dataset.cmode;
+          if (mode === 'upload') {
+            document.getElementById('char-upload-input').click();
+          } else if (mode === 'none') {
+            state.studio.charMode = 'none';
+            renderStudio();
+          } else {
+            state.studio.charMode = 'preset';
+            state.studio.charPresetId = btn.dataset.cid;
+            renderStudio();
+          }
         });
       });
 
-      // Sync sliders/selects
-      document.getElementById('duration-slider').value = state.studio.duration;
-      document.getElementById('duration-label').textContent = `${state.studio.duration} วินาที`;
-      document.getElementById('char-gender').value = state.studio.gender;
-      document.getElementById('char-age').value = state.studio.age;
+      // Selected Character Summary Bar
+      const chInfo = getActiveCharacterInfo();
+      document.getElementById('char-lock-status').textContent =
+        chInfo.mode === 'none' ? 'เน้นสินค้า/มือ' : `ล็อกหน้า "${chInfo.name}" แล้ว`;
+
+      document.getElementById('char-selected-summary').innerHTML = `
+        ${chInfo.avatarUrl
+          ? `<img src="${chInfo.avatarUrl}" alt="${escapeHtml(chInfo.name)}" class="w-11 h-11 rounded-full object-cover border border-[#FF6338] shrink-0" />`
+          : `<div class="w-11 h-11 rounded-full bg-[#181412] border border-[#3A322E] flex items-center justify-center shrink-0"><i data-lucide="hand" class="w-5 h-5 text-[#FF6338]"></i></div>`
+        }
+        <div class="flex-1 min-w-0">
+          <p class="text-xs font-display font-bold text-main text-stone-100 truncate">ตัวละครที่เลือก: ${escapeHtml(chInfo.name)}</p>
+          <p class="text-[11px] text-sub text-stone-400 truncate">${escapeHtml(chInfo.role)} · ใช้คุมหน้าเหมือนเดิมทุกช็อต</p>
+        </div>
+      `;
+
       document.getElementById('char-framing').value = state.studio.framing;
+      document.getElementById('char-setting').value = state.studio.setting;
       document.getElementById('studio-custom-note').value = state.studio.customNote;
 
       renderPresetDropdown();
@@ -1461,7 +1702,114 @@
       if (currentVal && state.presets[currentVal]) sel.value = currentVal;
     }
 
-    // ==================== PROMPT GENERATOR (LOCAL + GEMINI API) ====================
+    // ==================== PROMPT GENERATOR (VERSION A & B, SHOT-BY-SHOT) ====================
+    function buildVersionBundle(p, st, chInfo, affLink, versionKey) {
+      const durObj = DURATION_OPTIONS.find(d => d.sec === st.duration) || DURATION_OPTIONS[1];
+      const shotCount = durObj.shots;
+      const isSilent = st.speakerOrigin === 'ไม่พากย์ ใช้ซับ';
+      const speakerMeta = SPEAKER_ORIGINS.find(o => o.id === st.speakerOrigin) || SPEAKER_ORIGINS[0];
+      const shortName = p.name.slice(0, 42);
+      const priceText = `${Number(p.price).toLocaleString()} บาท`;
+      const soldText = Number(p.sold || 0).toLocaleString();
+      const extraNote = st.customNote ? st.customNote.trim() : '';
+
+      const isVerB = versionKey === 'B';
+
+      const hooks = isVerB
+        ? [
+            `หยุดเลื่อนก่อน! ใครยังเจอปัญหานี้อยู่ ต้องลอง ${shortName} ตัวนี้เลย`,
+            `ราคาแค่ ${priceText} แต่ขายไปแล้ว ${soldText} ชิ้น มันดีจริงเหรอ มาดูกัน!`
+          ]
+        : [
+            `ป้ายยาของดีที่เพิ่งได้มา! ${shortName} ตัวนี้คือใช้แล้วชอบมาก`,
+            `ใครกำลังเล็ง ${shortName} อยู่ วันนี้มารีวิวให้ดูชัดๆ เลยค่ะ`
+          ];
+
+      const bodyLines = isVerB
+        ? [
+            extraNote ? `จุดที่ชอบสุดคือ ${extraNote} ใช้งานจริงคือเห็นผลชัดเจนมาก` : `ลองเทสต์ให้ดูชัดๆ เนื้อสัมผัสกับคุณภาพคือเกินราคาไปไกลมาก`,
+            `รีวิวในช้อปปี้ ${p.rating || 4.9} ดาวเต็ม คนกดซื้อซ้ำกันเยอะสุดๆ ไม่แปลกใจเลย`,
+            `ถ้าเทียบกับราคาปกติ ${Number(p.origPrice || p.price).toLocaleString()} บาท ตอนนี้ลดเหลือแค่ ${priceText} คุ้มมาก!`
+          ]
+        : [
+            extraNote ? `ลองใช้แล้วประทับใจมาก โดยเฉพาะเรื่อง ${extraNote}` : `หยิบมาใช้ทุกวันจริงๆ ใช้งานง่าย พกสะดวก ดีไซน์ก็สวยมินิมอล`,
+            `ตัวนี้ร้านแท้ส่งไว รีวิวแน่นถึง ${p.rating || 4.9} ดาว มั่นใจได้เลย`,
+            `ราคาแค่ ${priceText} เอง ถูกและดีมีอยู่จริง`
+          ];
+
+      const ctas = isVerB
+        ? `ก่อนโปรหมด รีบกดพิกัดตะกร้าส้มด้านล่างไว้เลย เดี๋ยวของหมดนะ!`
+        : `ใครอยากลอง กดดูพิกัดที่ตะกร้าส้มด้านล่างได้เลยนะคะ ปักไว้ให้แล้ว!`;
+
+      const shotRoles = [
+        'เปิดคลิป · ฮุกหยุดนิ้ว',
+        'โชว์สินค้าใกล้ๆ · แพ็กเกจ',
+        'สาธิตใช้งานจริง',
+        'ซูมเนื้อสัมผัส / ผลลัพธ์',
+        'ย้ำความคุ้มค่า & รีวิว',
+        'มุมมองใช้งานในชีวิตจริง',
+        'เทียบก่อน-หลังใช้งาน',
+        'สรุปจุดเด่นสั้นๆ',
+        'ปิดคลิป · CTA กดตะกร้าส้ม'
+      ];
+
+      const baseLen = Math.floor(st.duration / shotCount);
+      let curSec = 0;
+      const shots = [];
+
+      for (let i = 0; i < shotCount; i++) {
+        const startSec = curSec;
+        const endSec = (i === shotCount - 1) ? st.duration : Math.min(st.duration, curSec + baseLen);
+        curSec = endSec;
+        const code = String(i + 1).padStart(2, '0');
+        const role = i === 0 ? shotRoles[0] : (i === shotCount - 1 ? shotRoles[shotRoles.length - 1] : shotRoles[Math.min(i, shotRoles.length - 2)]);
+
+        let dialogue = '';
+        if (i === 0) dialogue = hooks[0];
+        else if (i === shotCount - 1) dialogue = ctas;
+        else dialogue = bodyLines[(i - 1) % bodyLines.length];
+
+        let cameraAction = '';
+        if (i === 0) {
+          cameraAction = `Medium close-up ${st.framing}, holding the product "${shortName}" up toward camera with energetic natural expression in ${st.setting}.`;
+        } else if (i === shotCount - 1) {
+          cameraAction = `Smiling warmly while holding "${shortName}" near face/chest and gently gesturing downward toward the orange shopping basket CTA in ${st.setting}.`;
+        } else if (i % 2 === 1) {
+          cameraAction = `Crisp macro close-up showing the exact packaging, texture, and realistic usage demonstration of "${shortName}" with smooth handheld movement.`;
+        } else {
+          cameraAction = `Authentic UGC demonstration shot (${st.framing}) using "${shortName}" naturally in ${st.setting}, bright soft daylight, realistic skin and product details.`;
+        }
+
+        const audioDir = isSilent
+          ? `Audio: crisp natural ASMR foley and soft ambient room tone only, NO spoken dialogue.`
+          : `Audio (${speakerMeta.prompt}, tone: ${st.voice}): Character speaks naturally in Thai with accurate lip-sync: "${dialogue}"`;
+
+        const prompt =
+          `Vertical 9:16 realistic UGC video, Shot ${code} (${endSec - startSec}s), style "${st.style}". ` +
+          `Character consistency: ${chInfo.promptDesc}. ` +
+          `Product consistency: Match exact shape, color, and label of reference product "${p.name}". ` +
+          `Action & Camera: ${cameraAction} ` +
+          `${extraNote ? `Special emphasis: ${extraNote}. ` : ''}` +
+          `${audioDir} ` +
+          `4K smartphone authentic lighting, no text overlay, no watermark, natural motion.`;
+
+        shots.push({
+          code,
+          timeRange: `${startSec}–${endSec} วิ`,
+          role,
+          dialogue: isSilent ? `(ใส่ซับไตเติลบนคลิป): ${dialogue}` : dialogue,
+          prompt
+        });
+      }
+
+      const voiceScript = shots.map(s => `[ช็อต ${s.code} · ${s.timeRange}] ${s.dialogue}`).join('\n');
+      const caption = isVerB
+        ? `ของมันต้องมี! 🔥 ${p.name.slice(0, 70)}\n⚡ ลดเหลือ ฿${Number(p.price).toLocaleString()} (ขายไปแล้ว ${soldText}+ ชิ้น)\n🛒 พิกัดร้านแท้: ${affLink}\n\n#ป้ายยา #ของดีบอกต่อ #รีวิวShopee #ShopeeVideo #ShopeeAffiliate #${p.category.replace(/[^ก-๙a-zA-Z0-9]/g, '')}`
+        : `ป้ายยาตัวโปรดช่วงนี้ ✨ ${p.name.slice(0, 70)}\n💸 แค่ ฿${Number(p.price).toLocaleString()} รีวิว ${p.rating || 4.9} ดาว\n🛒 กดดูพิกัดตรงนี้เลย: ${affLink}\n\n#รีวิวจริง #ใช้ดีบอกต่อ #ป้ายยาShopee #ShopeeVideo #${p.category.replace(/[^ก-๙a-zA-Z0-9]/g, '')}`;
+
+      return { shots, voiceScript, caption };
+    }
+
     async function generatePromptClip() {
       const p = state.selectedProduct || state.products[0];
       if (!p) {
@@ -1471,102 +1819,249 @@
 
       const btn = document.getElementById('btn-generate-prompt');
       btn.disabled = true;
-      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>กำลังสร้าง prompt คลิป...</span>`;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>กำลังสร้าง Prompt แยกช็อต (A / B)...</span>`;
       lucide.createIcons();
 
-      const st = state.studio;
+      const st = { ...state.studio };
+      const chInfo = getActiveCharacterInfo();
       const affLink = buildAffiliateLink(p);
-      const charDesc = st.charMode === 'none'
-        ? 'No face shown, aesthetic POV hands demonstrating the product cleanly'
-        : st.charMode === 'upload'
-          ? `Use uploaded character reference (${st.charUploadName || 'custom_avatar.jpg'}), ${st.gender}, age ${st.age}, framing: ${st.framing}`
-          : `${CHAR_PRESETS.find(x => x.id === st.charPreset)?.desc || 'Thai UGC creator'}, ${st.gender}, age ${st.age}, framing: ${st.framing}`;
 
-      let generated = null;
+      let versionA = buildVersionBundle(p, st, chInfo, affLink, 'A');
+      let versionB = buildVersionBundle(p, st, chInfo, affLink, 'B');
+
+      // Optional: Enhance dialogues with Gemini API if user provided key
       const apiKey = document.getElementById('gemini-api-key').value.trim();
-
       if (apiKey) {
         localStorage.setItem(STORAGE_KEYS.GEMINI_KEY, apiKey);
         try {
-          const sysPrompt = `You are a top Thai Shopee Affiliate short-video director. Create a JSON object with exact keys: "videoPrompt" (English 9:16 AI video generation prompt for Kling/Veo/Runway), "shots" (Thai shot-by-shot timeline for ${st.duration} seconds), "voiceScript" (natural Thai voiceover script matching style "${st.style}" and voice "${st.voice}"), and "caption" (Thai TikTok/Reels/Shopee Video caption with hashtags).
-Product: ${p.name} | Price: ${p.price} THB | Sold: ${p.sold} | Category: ${p.category}
-Style: ${st.style} | Duration: ${st.duration}s | Character: ${charDesc} | Extra instruction: ${st.customNote || 'เน้นน่ากดตะกร้าส้ม'}. Return ONLY valid JSON.`;
-
+          const prompt = `Create 2 short Thai Shopee Affiliate scripts (versionA = warm friendly UGC, versionB = high-converting hook) for product "${p.name}" (price ${p.price} THB, sold ${p.sold}). Style: ${st.style}. Exactly ${versionA.shots.length} short Thai spoken lines each (under 15 words per shot). Extra note: ${st.customNote || 'none'}. Return ONLY JSON: {"aLines":[...],"bLines":[...],"aCaption":"...","bCaption":"..."}`;
           const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              contents: [{ parts: [{ text: sysPrompt }] }],
+              contents: [{ parts: [{ text: prompt }] }],
               generationConfig: { responseMimeType: 'application/json' }
             })
           });
           if (resp.ok) {
             const data = await resp.json();
-            const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-            const parsed = JSON.parse(rawText);
-            if (parsed.videoPrompt && parsed.voiceScript) generated = parsed;
+            const parsed = JSON.parse(data?.candidates?.[0]?.content?.parts?.[0]?.text || '{}');
+            if (Array.isArray(parsed.aLines)) {
+              versionA.shots.forEach((s, i) => {
+                if (parsed.aLines[i]) {
+                  s.dialogue = parsed.aLines[i];
+                  s.prompt = s.prompt.replace(/"[^"]*"(?=\s*4K smartphone)/, `"${parsed.aLines[i]}"`);
+                }
+              });
+              versionA.voiceScript = versionA.shots.map(s => `[ช็อต ${s.code} · ${s.timeRange}] ${s.dialogue}`).join('\n');
+            }
+            if (Array.isArray(parsed.bLines)) {
+              versionB.shots.forEach((s, i) => {
+                if (parsed.bLines[i]) {
+                  s.dialogue = parsed.bLines[i];
+                  s.prompt = s.prompt.replace(/"[^"]*"(?=\s*4K smartphone)/, `"${parsed.bLines[i]}"`);
+                }
+              });
+              versionB.voiceScript = versionB.shots.map(s => `[ช็อต ${s.code} · ${s.timeRange}] ${s.dialogue}`).join('\n');
+            }
+            if (parsed.aCaption) versionA.caption = `${parsed.aCaption}\n🛒 พิกัด: ${affLink}`;
+            if (parsed.bCaption) versionB.caption = `${parsed.bCaption}\n🛒 พิกัด: ${affLink}`;
           }
         } catch (err) {
-          console.warn('Gemini API fallback to built-in generator:', err);
+          console.warn('Gemini optional enhancement skipped:', err);
         }
       }
 
-      if (!generated) {
-        const dur = Number(st.duration);
-        const s1 = Math.max(3, Math.round(dur * 0.2));
-        const s2 = Math.max(4, Math.round(dur * 0.35));
-        const s3 = Math.max(4, Math.round(dur * 0.3));
-        const s4 = Math.max(2, dur - s1 - s2 - s3);
+      const characterPrompt = chInfo.mode === 'none'
+        ? `No human face, clean aesthetic POV hands on minimal desk, soft daylight, 9:16 portrait reference photo, crisp detail.`
+        : `Clean portrait reference photo of ${chInfo.promptDesc}, neutral warm background, front-facing natural smile, 9:16 vertical, sharp facial features for character consistency.`;
 
-        generated = {
-          videoPrompt: `Vertical 9:16 UGC short-form commercial video (${dur}s), style: "${st.style}". Product featured: "${p.name}" (Thai e-commerce bestseller). Subject & Framing: ${charDesc}. Bright natural daylight, crisp 4K smartphone aesthetic, smooth handheld micro-movements, shallow depth of field focusing on product texture and packaging. Fast hook in first 2 seconds, authentic demonstration, clean warm color grading, realistic skin & product reflections. ${st.customNote ? 'Additional direction: ' + st.customNote : 'High conversion TikTok/Shopee Video pacing.'}`,
-          shots: `[00:00–00:${String(s1).padStart(2, '0')}] HOOK เปิดคลิป: โคลสอัพสินค้า "${p.name.slice(0, 45)}" ในมือ พร้อมข้อความขึ้นจอ "ตัวนี้ขายไปแล้ว ${Number(p.sold || 0).toLocaleString()}+ ชิ้น!"\n` +
-                 `[00:${String(s1).padStart(2, '0')}–00:${String(s1 + s2).padStart(2, '0')}] DEMO ใช้งานจริง: แสดงรายละเอียดสินค้า เนื้อสัมผัส หรือการใช้งานจริงแบบ ${st.framing}\n` +
-                 `[00:${String(s1 + s2).padStart(2, '0')}–00:${String(s1 + s2 + s3).padStart(2, '0')}] PROOF จุดเด่น: เน้นความคุ้มค่า ราคาเพียง ฿${Number(p.price).toLocaleString()} รีวิว ★${p.rating || 4.9} ${st.customNote ? '(' + st.customNote + ')' : ''}\n` +
-                 `[00:${String(s1 + s2 + s3).padStart(2, '0')}–00:${String(dur).padStart(2, '0')}] CTA ปิดคลิป: วางสินค้าสวยๆ ชี้ไปที่มุมซ้ายล่าง "พิกัดตะกร้าส้มด้านล่างเลย!"`,
-          voiceScript: `(โทนเสียง: ${st.voice})\n\n` +
-                       `“ใครกำลังเล็ง ${p.name.slice(0, 40)} อยู่ หยุดดูก่อนเลย! ตัวนี้คือของมันต้องมีจริงๆ ยอดขายปาไป ${Number(p.sold || 0).toLocaleString()} ชิ้นแล้ว รีวิวแน่นมาก ${p.rating || 4.9} ดาว\n\n` +
-                       `ลองใช้แล้วคือชอบมาก ${st.customNote ? st.customNote : 'ใช้งานง่าย คุ้มเกินราคาไปเยอะ'} ที่สำคัญตอนนี้ลดเหลือแค่ ${Number(p.price).toLocaleString()} บาทเอง!\n\n` +
-                       `ใครไม่อยากพลาดโปรนี้ กดพิกัดที่ตะกร้าส้มด้านล่างได้เลยนะ ของหมดไวมาก!”`,
-          caption: `ป้ายยาตัวดัง! 🔥 ${p.name.slice(0, 70)}\n💸 ราคาเพียง ฿${Number(p.price).toLocaleString()} (ยอดขาย ${Number(p.sold || 0).toLocaleString()}+ ชิ้น)\n🛒 พิกัดร้านแท้: ${affLink}\n\n#ป้ายยา #ของดีบอกต่อ #รีวิวShopee #ShopeeVideo #ShopeeAffiliate #${p.category.replace(/[^ก-๙a-zA-Z0-9]/g, '')}`
-        };
-      }
+      const productPrompt = `Clean commercial product reference photo of "${p.name}" (${p.category}), exact packaging shape and label, soft natural studio lighting, clean minimalist background, 9:16 vertical.`;
 
       const record = {
         id: 'res_' + Date.now(),
         createdAt: new Date().toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' }),
         product: { ...p },
+        character: { ...chInfo },
         affiliateLink: affLink,
-        settings: { ...st },
-        ...generated
+        settings: st,
+        characterPrompt,
+        productPrompt,
+        versionA,
+        versionB
       };
 
       state.currentResult = record;
+      state.activeVersion = 'A';
       state.history.unshift(record);
       if (state.history.length > 50) state.history.pop();
       localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(state.history));
 
       btn.disabled = false;
-      btn.innerHTML = `<i data-lucide="sparkles" class="w-4 h-4"></i><span>สร้าง prompt คลิป</span>`;
-      showToast('สร้าง Prompt คลิปเรียบร้อย!');
+      btn.innerHTML = `<i data-lucide="sparkles" class="w-4 h-4"></i><span>+ สร้าง prompt คลิป (ได้ 2 เวอร์ชัน A / B)</span>`;
+      showToast('สร้าง Prompt แยกช็อตทั้ง 2 เวอร์ชันเรียบร้อย!');
       switchTab('result');
     }
 
-    // ==================== TAB 3: RESULT ====================
+    // ==================== TAB 3: RESULT & IMAGE DOWNLOADS ====================
+    async function downloadCharacterImage() {
+      const r = state.currentResult;
+      if (!r || !r.character) return;
+      if (r.character.mode === 'none' || !r.character.avatarUrl) {
+        showToast('โหมด "ไม่เลือกหน้า" ไม่ต้องบันทึกรูปตัวละคร ใช้รูปสินค้าอย่างเดียวได้เลยค่ะ');
+        return;
+      }
+
+      try {
+        // Convert SVG or uploaded image to a clean 720x720 PNG so Flow / Meta AI accepts it directly
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        await new Promise((resolve, reject) => {
+          img.onload = resolve;
+          img.onerror = reject;
+          img.src = r.character.avatarUrl;
+        });
+        const canvas = document.createElement('canvas');
+        canvas.width = 720;
+        canvas.height = 720;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, 720, 720);
+        const scale = Math.max(720 / img.width, 720 / img.height);
+        const dw = img.width * scale;
+        const dh = img.height * scale;
+        ctx.drawImage(img, (720 - dw) / 2, (720 - dh) / 2, dw, dh);
+
+        const pngUrl = canvas.toDataURL('image/png');
+        const a = document.createElement('a');
+        a.href = pngUrl;
+        a.download = `character_${r.character.name || 'avatar'}.png`;
+        a.click();
+        showToast('บันทึกรูปตัวละคร (.png) เรียบร้อย!');
+      } catch {
+        showToast('ไม่สามารถบันทึกรูปได้ ลองแคปหรืออัปโหลดรูปใหม่ค่ะ');
+      }
+    }
+
+    async function downloadProductImage() {
+      const r = state.currentResult;
+      if (!r || !r.product) return;
+      const imgUrl = r.product.imageUrl;
+      if (!imgUrl || !imgUrl.startsWith('http')) {
+        showToast('สินค้านี้ยังไม่มีลิงก์รูปจริง (ให้นำเข้าไฟล์ CSV หรือเพิ่มลิงก์รูปก่อนนะคะ)');
+        return;
+      }
+      try {
+        showToast('กำลังดาวน์โหลดรูปสินค้า...');
+        const proxied = `https://wsrv.nl/?url=${encodeURIComponent(imgUrl)}&output=png`;
+        const resp = await fetch(proxied);
+        if (!resp.ok) throw new Error('fetch failed');
+        const blob = await resp.blob();
+        const dlUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = dlUrl;
+        a.download = `product_${r.product.id || 'shopee'}.png`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(dlUrl), 3000);
+        showToast('บันทึกรูปสินค้าเรียบร้อย!');
+      } catch {
+        window.open(imgUrl, '_blank', 'noopener');
+        showToast('เปิดรูปสินค้าในแท็บใหม่แล้ว กดค้างเพื่อบันทึกได้เลยค่ะ');
+      }
+    }
+
     function renderResult() {
       const r = state.currentResult;
       document.getElementById('result-empty').classList.toggle('hidden', !!r);
       document.getElementById('result-content').classList.toggle('hidden', !r);
       if (!r) return;
 
+      const ver = state.activeVersion === 'B' && r.versionB ? r.versionB : (r.versionA || { shots: [], voiceScript: '', caption: '' });
+
       document.getElementById('result-product-thumb').innerHTML = renderProductThumbHtml(r.product, 'w-14 h-14');
       document.getElementById('result-product-name').textContent = r.product.name;
-      document.getElementById('result-meta-tags').textContent = `${r.settings.style} · ${r.settings.duration} วินาที · ${r.settings.voice}`;
+      document.getElementById('result-meta-tags').textContent = `${r.settings.style} · ${r.settings.duration} วิ · ${r.settings.speakerOrigin || 'คนไทย'}`;
       document.getElementById('result-aff-link').textContent = r.affiliateLink;
-      document.getElementById('result-video-prompt').textContent = r.videoPrompt;
-      document.getElementById('result-voice-script').textContent = r.voiceScript;
-      document.getElementById('result-shots').textContent = r.shots;
-      document.getElementById('result-caption').textContent = r.caption;
+
+      // Character Reference Card
+      const ch = r.character || { mode: 'none', name: 'ไม่เลือกหน้า', role: 'มือ/สินค้า', avatarUrl: '' };
+      document.getElementById('result-char-card').innerHTML = `
+        ${ch.avatarUrl
+          ? `<img src="${ch.avatarUrl}" alt="${escapeHtml(ch.name)}" class="w-14 h-14 rounded-xl object-cover border border-[#FF6338] shrink-0" />`
+          : `<div class="w-14 h-14 rounded-xl bg-[#25201D] border border-[#3A322E] flex items-center justify-center shrink-0"><i data-lucide="hand" class="w-6 h-6 text-[#FF6338]"></i></div>`
+        }
+        <div class="min-w-0">
+          <p class="font-display font-bold text-xs text-main text-stone-100">${escapeHtml(ch.name)}</p>
+          <p class="text-[11px] text-sub text-stone-400">${escapeHtml(ch.role)}</p>
+          <p class="text-[10px] text-emerald-400 mt-0.5">แนบใน Flow (Ingredients to Video) คู่กับรูปสินค้า</p>
+        </div>
+      `;
+
+      // Product Reference Card
+      document.getElementById('result-prod-img-card').innerHTML = `
+        ${renderProductThumbHtml(r.product, 'w-14 h-14')}
+        <div class="min-w-0">
+          <p class="font-display font-bold text-xs text-main text-stone-100 line-clamp-1">${escapeHtml(r.product.name)}</p>
+          <p class="text-[11px] text-[#FF6338] font-bold">฿${Number(r.product.price).toLocaleString()}</p>
+          <p class="text-[10px] text-sub text-stone-400 mt-0.5">${r.product.imageUrl ? 'พร้อมบันทึกรูปสินค้าจริงลงเครื่อง' : 'ตัวอย่าง (นำเข้า CSV เพื่อใช้รูปจริง)'}</p>
+        </div>
+      `;
+
+      // Version A / B Buttons
+      const btnA = document.getElementById('btn-ver-a');
+      const btnB = document.getElementById('btn-ver-b');
+      const isA = state.activeVersion === 'A';
+      btnA.className = isA
+        ? 'py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm transition bg-[#FF6338] text-stone-950'
+        : 'py-2.5 rounded-xl font-display font-medium text-xs sm:text-sm transition text-sub text-stone-400 hover:text-stone-100';
+      btnB.className = !isA
+        ? 'py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm transition bg-[#FF6338] text-stone-950'
+        : 'py-2.5 rounded-xl font-display font-medium text-xs sm:text-sm transition text-sub text-stone-400 hover:text-stone-100';
+
+      // Shot Cards
+      const shotWrap = document.getElementById('result-shot-cards');
+      shotWrap.innerHTML = ver.shots.map((s, idx) => `
+        <div class="surface-card bg-[#1C1816] border border-[#2F2825] rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-lg bg-[#FF6338]/15 text-[#FF6338] font-display font-bold text-xs">ช็อต ${escapeHtml(s.code)}</span>
+              <span class="text-xs font-display font-semibold text-main text-stone-100">${escapeHtml(s.timeRange)} · ${escapeHtml(s.role)}</span>
+            </div>
+            <span class="text-[10px] text-sub text-stone-400">เซฟไฟล์เป็น ${escapeHtml(s.code)}.mp4</span>
+          </div>
+
+          <div class="p-2.5 rounded-xl surface-soft bg-[#181412] border border-[#2F2825]">
+            <p class="text-xs text-main text-stone-100 leading-relaxed">
+              <span class="text-[#FF6338] font-semibold">บทพูด:</span> “${escapeHtml(s.dialogue)}”
+            </p>
+          </div>
+
+          <details class="text-[11px]">
+            <summary class="cursor-pointer text-sub text-stone-400 hover:text-[#FF6338] select-none">ดูคำสั่ง Prompt ภาษาอังกฤษ</summary>
+            <p class="mt-1.5 p-2.5 rounded-xl surface-soft bg-[#181412] border border-[#2F2825] font-mono text-[11px] text-sub text-stone-300 leading-relaxed break-words">${escapeHtml(s.prompt)}</p>
+          </details>
+
+          <button type="button" data-shot-idx="${idx}" class="copy-single-shot-btn w-full py-2.5 rounded-xl bg-[#FF6338] hover:bg-[#FF5222] active:scale-[0.99] text-stone-950 font-display font-bold text-xs flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            คัดลอกช็อต ${escapeHtml(s.code)} (วางใน Flow / Meta AI)
+          </button>
+        </div>
+      `).join('');
+
+      shotWrap.querySelectorAll('.copy-single-shot-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const s = ver.shots[Number(btn.dataset.shotIdx)];
+          if (s) copyText(s.prompt, `คัดลอกช็อต ${s.code} แล้ว! นำไปวางใน Flow / Meta AI ได้เลย`);
+        });
+      });
+
+      document.getElementById('result-shots-raw').textContent =
+        ver.shots.map(s => `=== ช็อต ${s.code} (${s.timeRange}) ===\nบทพูด: ${s.dialogue}\nPrompt:\n${s.prompt}`).join('\n\n');
+      document.getElementById('result-voice-script').textContent = ver.voiceScript;
+      document.getElementById('result-caption').textContent = ver.caption;
+      document.getElementById('result-char-prompt').textContent = r.characterPrompt || '';
+      document.getElementById('result-product-prompt').textContent = r.productPrompt || '';
+
       lucide.createIcons();
     }
 
@@ -1577,14 +2072,14 @@ Style: ${st.style} | Duration: ${st.duration}s | Character: ${charDesc} | Extra 
       ph.classList.toggle('hidden', state.mergeClips.length > 0);
 
       if (state.mergeClips.length === 0) {
-        wrap.innerHTML = `<p class="py-4 text-center border border-dashed border-[#352E2A] rounded-xl">ยังไม่มีคลิป — กด "+ เพิ่มคลิป" เพื่ออัปโหลดช็อตที่สร้างจาก AI</p>`;
+        wrap.innerHTML = `<p class="py-5 text-center border border-dashed border-[#352E2A] rounded-xl">ยังไม่มีคลิป — กด "+ เลือกไฟล์คลิป" (เลือกหลายไฟล์พร้อมกันได้)</p>`;
         return;
       }
 
       wrap.innerHTML = state.mergeClips.map((c, idx) => `
         <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl surface-soft bg-[#25201D] border border-[#352E2A]">
           <div class="flex items-center gap-2 min-w-0">
-            <span class="w-5 h-5 rounded-md bg-[#FF6338]/20 text-[#FF6338] font-display font-bold text-[11px] flex items-center justify-center shrink-0">${idx + 1}</span>
+            <span class="w-6 h-6 rounded-md bg-[#FF6338]/20 text-[#FF6338] font-display font-bold text-[11px] flex items-center justify-center shrink-0">${String(idx + 1).padStart(2, '0')}</span>
             <span class="truncate text-main text-stone-100 font-medium">${escapeHtml(c.file.name)}</span>
           </div>
           <div class="flex items-center gap-1 shrink-0">
@@ -1610,43 +2105,75 @@ Style: ${st.style} | Duration: ${st.duration}s | Character: ${charDesc} | Extra 
       renderMergeClipList();
     };
 
+    function pickBestVideoMime() {
+      const candidates = [
+        { mime: 'video/mp4;codecs=avc1', ext: 'mp4' },
+        { mime: 'video/mp4', ext: 'mp4' },
+        { mime: 'video/webm;codecs=vp9,opus', ext: 'webm' },
+        { mime: 'video/webm', ext: 'webm' }
+      ];
+      for (const c of candidates) {
+        if (window.MediaRecorder && MediaRecorder.isTypeSupported(c.mime)) return c;
+      }
+      return { mime: '', ext: 'webm' };
+    }
+
     async function runMergeClips(recordOutput = false) {
       if (state.mergeClips.length === 0) {
-        showToast('กรุณาเพิ่มคลิปวิดีโออย่างน้อย 1 คลิปค่ะ');
+        showToast('กรุณาเลือกไฟล์คลิปอย่างน้อย 1 คลิปค่ะ');
         return;
       }
 
       const canvas = document.getElementById('merge-canvas');
+      canvas.width = state.mergeResolution === 1080 ? 1080 : 720;
+      canvas.height = state.mergeResolution === 1080 ? 1920 : 1280;
       const ctx = canvas.getContext('2d');
       const statusEl = document.getElementById('merge-status');
       const dlLink = document.getElementById('merge-download-link');
       dlLink.classList.add('hidden');
 
-      statusEl.textContent = recordOutput ? 'กำลังรวมและบันทึก...' : 'กำลังเล่นพรีวิว...';
+      statusEl.textContent = recordOutput ? 'กำลังรวมและส่งออก...' : 'กำลังเล่นพรีวิว...';
 
       let recorder = null;
       const chunks = [];
       let audioEl = null;
+      let audioCtx = null;
+      let chosenFormat = pickBestVideoMime();
+
+      const video = document.createElement('video');
+      video.playsInline = true;
+      video.crossOrigin = 'anonymous';
+      video.muted = !!state.mergeAudioFile;
 
       if (recordOutput) {
         try {
           const stream = canvas.captureStream(30);
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const dest = audioCtx.createMediaStreamDestination();
+
           if (state.mergeAudioFile) {
-            const actx = new (window.AudioContext || window.webkitAudioContext)();
             audioEl = new Audio(URL.createObjectURL(state.mergeAudioFile));
-            const src = actx.createMediaElementSource(audioEl);
-            const dest = actx.createMediaStreamDestination();
+            const src = audioCtx.createMediaElementSource(audioEl);
             src.connect(dest);
-            src.connect(actx.destination);
-            dest.stream.getAudioTracks().forEach(t => stream.addTrack(t));
+            src.connect(audioCtx.destination);
             audioEl.play().catch(() => {});
+          } else {
+            // Capture original audio from each video clip
+            try {
+              const vSrc = audioCtx.createMediaElementSource(video);
+              vSrc.connect(dest);
+              vSrc.connect(audioCtx.destination);
+            } catch {}
           }
-          recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+
+          dest.stream.getAudioTracks().forEach(t => stream.addTrack(t));
+          const options = chosenFormat.mime ? { mimeType: chosenFormat.mime } : {};
+          recorder = new MediaRecorder(stream, options);
           recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
           recorder.start();
         } catch (err) {
-          showToast('เบราว์เซอร์นี้ไม่รองรับการบันทึก MediaRecorder');
-          statusEl.textContent = 'ไม่รองรับการบันทึก';
+          showToast('เบราว์เซอร์นี้ไม่รองรับการส่งออกวิดีโอโดยตรง');
+          statusEl.textContent = 'ไม่รองรับการส่งออก';
           return;
         }
       } else if (state.mergeAudioFile) {
@@ -1654,21 +2181,16 @@ Style: ${st.style} | Duration: ${st.duration}s | Character: ${charDesc} | Extra 
         audioEl.play().catch(() => {});
       }
 
-      const video = document.createElement('video');
-      video.muted = !!state.mergeAudioFile;
-      video.playsInline = true;
-
       for (let i = 0; i < state.mergeClips.length; i++) {
-        statusEl.textContent = `กำลังเล่นช็อต ${i + 1}/${state.mergeClips.length}`;
+        statusEl.textContent = `กำลังรวมช็อต ${i + 1}/${state.mergeClips.length}...`;
         video.src = state.mergeClips[i].url;
         await new Promise((resolve) => {
           video.onloadedmetadata = () => {
             video.play().catch(resolve);
             const draw = () => {
               if (video.paused || video.ended) return;
-              // Cover-fit into 9:16 canvas
-              const vw = video.videoWidth || 540;
-              const vh = video.videoHeight || 960;
+              const vw = video.videoWidth || canvas.width;
+              const vh = video.videoHeight || canvas.height;
               const scale = Math.max(canvas.width / vw, canvas.height / vh);
               const dw = vw * scale;
               const dh = vh * scale;
@@ -1684,22 +2206,24 @@ Style: ${st.style} | Duration: ${st.duration}s | Character: ${charDesc} | Extra 
         });
       }
 
-      if (audioEl) { audioEl.pause(); }
+      if (audioEl) audioEl.pause();
+      if (audioCtx) { try { await audioCtx.close(); } catch {} }
 
       if (recorder && recorder.state !== 'inactive') {
         await new Promise(res => {
           recorder.onstop = res;
           recorder.stop();
         });
-        const blob = new Blob(chunks, { type: 'video/webm' });
+        const blob = new Blob(chunks, { type: chosenFormat.mime || 'video/webm' });
         const outUrl = URL.createObjectURL(blob);
         dlLink.href = outUrl;
-        dlLink.download = `affclip_9x16_${Date.now()}.webm`;
+        dlLink.download = `affclip_9x16_${Date.now()}.${chosenFormat.ext}`;
+        dlLink.textContent = `บันทึกวิดีโอลงเครื่อง (.${chosenFormat.ext})`;
         dlLink.classList.remove('hidden');
         statusEl.textContent = 'รวมคลิปเสร็จแล้ว!';
-        showToast('รวมคลิป 9:16 เรียบร้อย กดดาวน์โหลดได้เลย');
+        showToast('รวมคลิป 9:16 เสร็จแล้ว กดปุ่มสีเขียวเพื่อบันทึกได้เลย!');
       } else {
-        statusEl.textContent = 'เล่นจบแล้ว';
+        statusEl.textContent = 'เล่นพรีวิวจบแล้ว';
       }
     }
 
@@ -1735,10 +2259,7 @@ Style: ${st.style} | Duration: ${st.duration}s | Character: ${charDesc} | Extra 
             <button type="button" onclick="openHistoryItem('${h.id}')" class="flex-1 py-1.5 rounded-xl bg-[#FF6338] text-stone-950 font-display font-bold text-xs">
               เปิดดูผลลัพธ์
             </button>
-            <button type="button" onclick="copyHistoryPrompt('${h.id}')" class="px-2.5 py-1.5 rounded-xl bg-[#25201D] surface-soft border border-[#3A322E] text-xs text-main text-stone-200">
-              ก๊อป
-            </button>
-            <button type="button" onclick="deleteHistoryItem('${h.id}')" class="px-2 py-1.5 rounded-xl bg-[#25201D] surface-soft border border-[#3A322E] text-rose-400">
+            <button type="button" onclick="deleteHistoryItem('${h.id}')" class="px-2.5 py-1.5 rounded-xl bg-[#25201D] surface-soft border border-[#3A322E] text-rose-400">
               <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
             </button>
           </div>
@@ -1751,13 +2272,8 @@ Style: ${st.style} | Duration: ${st.duration}s | Character: ${charDesc} | Extra 
       const item = state.history.find(h => h.id === id);
       if (!item) return;
       state.currentResult = item;
+      state.activeVersion = 'A';
       switchTab('result');
-    };
-
-    window.copyHistoryPrompt = function (id) {
-      const item = state.history.find(h => h.id === id);
-      if (!item) return;
-      copyText(`${item.videoPrompt}\n\n${item.voiceScript}\n\n${item.affiliateLink}`, 'คัดลอก Prompt จากประวัติแล้ว!');
     };
 
     window.deleteHistoryItem = function (id) {
@@ -1767,7 +2283,7 @@ Style: ${st.style} | Duration: ${st.duration}s | Character: ${charDesc} | Extra 
       showToast('ลบรายการแล้ว');
     };
 
-    // ==================== CHUNKED CSV PARSER (FOR LARGE SHOPEE FEEDS) ====================
+    // ==================== CHUNKED CSV PARSER ====================
     function parseCSVLine(line, delimiter = ',') {
       const out = [];
       let cur = '';
@@ -1818,7 +2334,7 @@ Style: ${st.style} | Duration: ${st.duration}s | Character: ${charDesc} | Extra 
       const progPct = document.getElementById('csv-progress-pct');
       progWrap.classList.remove('hidden');
 
-      const CHUNK_SIZE = 1024 * 1024; // 1MB chunks
+      const CHUNK_SIZE = 1024 * 1024;
       let offset = 0;
       let leftover = '';
       let headers = null;
@@ -2021,18 +2537,22 @@ Style: ${st.style} | Duration: ${st.duration}s | Character: ${charDesc} | Extra 
         renderProducts();
       });
 
-      // Affiliate ID Modal
+      // Site Name & Affiliate ID Modal
       const affModal = document.getElementById('aff-modal');
+      document.getElementById('btn-edit-site-name').addEventListener('click', () => affModal.classList.remove('hidden'));
       document.getElementById('btn-open-aff-modal').addEventListener('click', () => affModal.classList.remove('hidden'));
       document.getElementById('btn-close-aff-modal').addEventListener('click', () => affModal.classList.add('hidden'));
       document.getElementById('btn-save-aff-id').addEventListener('click', () => {
-        const val = document.getElementById('aff-id-input').value.trim();
-        if (!val) return showToast('กรุณากรอกรหัส Affiliate');
-        state.affiliateId = val;
-        localStorage.setItem(STORAGE_KEYS.AFF_ID, val);
-        syncAffIdUI();
+        const siteVal = document.getElementById('site-name-input').value.trim() || DEFAULT_SITE_NAME;
+        const affVal = document.getElementById('aff-id-input').value.trim();
+        if (!affVal) return showToast('กรุณากรอกรหัส Affiliate');
+        state.siteName = siteVal;
+        state.affiliateId = affVal;
+        localStorage.setItem(STORAGE_KEYS.SITE_NAME, siteVal);
+        localStorage.setItem(STORAGE_KEYS.AFF_ID, affVal);
+        syncBrandAndAffUI();
         affModal.classList.add('hidden');
-        showToast('บันทึกรหัส Affiliate ' + val + ' แล้ว!');
+        showToast('บันทึกชื่อเว็บและรหัส Affiliate แล้ว!');
       });
 
       // CSV / Auto-Feed Modal
@@ -2137,32 +2657,22 @@ Style: ${st.style} | Duration: ${st.duration}s | Character: ${charDesc} | Extra 
       });
 
       // Studio controls
-      document.getElementById('duration-slider').addEventListener('input', (e) => {
-        state.studio.duration = Number(e.target.value);
-        document.getElementById('duration-label').textContent = `${state.studio.duration} วินาที`;
-      });
-      document.querySelectorAll('.char-mode-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.studio.charMode = btn.dataset.charmode;
-          renderStudio();
-        });
-      });
       document.getElementById('char-upload-input').addEventListener('change', (e) => {
         const f = e.target.files[0];
         if (!f) return;
         const reader = new FileReader();
         reader.onload = () => {
+          state.studio.charMode = 'upload';
           state.studio.charUploadName = f.name;
           state.studio.charUploadDataUrl = reader.result;
-          document.getElementById('char-upload-preview').src = reader.result;
-          document.getElementById('char-upload-name').textContent = f.name;
-          document.getElementById('char-upload-preview-wrap').classList.remove('hidden');
+          renderStudio();
+          showToast('อัปโหลดรูปตัวละครเรียบร้อย!');
         };
         reader.readAsDataURL(f);
+        e.target.value = '';
       });
-      document.getElementById('char-gender').addEventListener('change', e => state.studio.gender = e.target.value);
-      document.getElementById('char-age').addEventListener('change', e => state.studio.age = e.target.value);
       document.getElementById('char-framing').addEventListener('change', e => state.studio.framing = e.target.value);
+      document.getElementById('char-setting').addEventListener('change', e => state.studio.setting = e.target.value);
       document.getElementById('studio-custom-note').addEventListener('input', e => state.studio.customNote = e.target.value);
 
       // Presets
@@ -2200,15 +2710,23 @@ Style: ${st.style} | Duration: ${st.duration}s | Character: ${charDesc} | Extra 
       // Generate Prompt CTA
       document.getElementById('btn-generate-prompt').addEventListener('click', generatePromptClip);
 
-      // Result copy buttons
+      // Result Controls
+      document.getElementById('btn-ver-a').addEventListener('click', () => {
+        state.activeVersion = 'A';
+        renderResult();
+      });
+      document.getElementById('btn-ver-b').addEventListener('click', () => {
+        state.activeVersion = 'B';
+        renderResult();
+      });
+      document.getElementById('btn-download-char-img').addEventListener('click', downloadCharacterImage);
+      document.getElementById('btn-download-prod-img').addEventListener('click', downloadProductImage);
       document.getElementById('btn-copy-result-link').addEventListener('click', () => {
         if (state.currentResult) copyText(state.currentResult.affiliateLink, 'ก๊อปลิงก์ Affiliate แล้ว!');
       });
       document.getElementById('btn-copy-all-result').addEventListener('click', () => {
-        const r = state.currentResult;
-        if (!r) return;
-        const all = `สินค้า: ${r.product.name}\nลิงก์ Affiliate: ${r.affiliateLink}\n\n--- AI VIDEO PROMPT (9:16) ---\n${r.videoPrompt}\n\n--- SHOT LIST ---\n${r.shots}\n\n--- บทพากย์ไทย ---\n${r.voiceScript}\n\n--- แคปชัน ---\n${r.caption}`;
-        copyText(all, 'คัดลอกทั้งหมดเรียบร้อย!');
+        const el = document.getElementById('result-shots-raw');
+        if (el && el.textContent) copyText(el.textContent, 'คัดลอกทุกช็อตเรียบร้อย!');
       });
       document.querySelectorAll('.copy-block-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -2217,9 +2735,11 @@ Style: ${st.style} | Duration: ${st.duration}s | Character: ${charDesc} | Extra 
         });
       });
 
-      // Merge Clips
+      // Merge Clips (Auto-sort by filename 01, 02, 03)
       document.getElementById('merge-video-input').addEventListener('change', (e) => {
-        for (const f of e.target.files) {
+        const files = Array.from(e.target.files || []);
+        files.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }));
+        for (const f of files) {
           state.mergeClips.push({ file: f, url: URL.createObjectURL(f) });
         }
         renderMergeClipList();
@@ -2230,6 +2750,17 @@ Style: ${st.style} | Duration: ${st.duration}s | Character: ${charDesc} | Extra 
         if (!f) return;
         state.mergeAudioFile = f;
         document.getElementById('merge-audio-info').textContent = `ไฟล์เสียงที่เลือก: ${f.name}`;
+      });
+      document.querySelectorAll('.merge-res-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.mergeResolution = Number(btn.dataset.res);
+          document.querySelectorAll('.merge-res-btn').forEach(b => {
+            const active = Number(b.dataset.res) === state.mergeResolution;
+            b.className = active
+              ? 'merge-res-btn py-2.5 px-3 rounded-xl border text-xs font-display font-bold transition bg-[#FF6338]/15 border-[#FF6338] text-[#FF6338]'
+              : 'merge-res-btn py-2.5 px-3 rounded-xl border text-xs font-display font-medium transition surface-soft bg-[#25201D] border-[#352E2A] text-main text-stone-300';
+          });
+        });
       });
       document.getElementById('btn-preview-merge').addEventListener('click', () => runMergeClips(false));
       document.getElementById('btn-export-merge').addEventListener('click', () => runMergeClips(true));
@@ -2270,7 +2801,7 @@ Style: ${st.style} | Duration: ${st.duration}s | Character: ${charDesc} | Extra 
       updateThemeIcon();
       lucide.createIcons();
 
-      // Auto-load products.json if hosted or configured
+      // Auto-load products.json when hosted on GitHub Pages
       const savedFeedUrl = localStorage.getItem(STORAGE_KEYS.FEED_URL);
       if (savedFeedUrl) {
         fetchAutoFeedJson(savedFeedUrl, true);
