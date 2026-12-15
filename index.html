@@ -275,7 +275,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <!-- Left Column: Video Style & Duration -->
           <div class="space-y-4">
-            <!-- 12 Video Styles matching video -->
+            <!-- 12 Video Styles -->
             <div class="surface-card bg-[#1C1816] border border-[#2F2825] rounded-2xl p-4 space-y-3">
               <div class="flex items-center justify-between">
                 <h3 class="font-display font-semibold text-sm text-main text-stone-100 flex items-center gap-1.5">
@@ -299,7 +299,7 @@
               <div id="duration-pills" class="grid grid-cols-4 gap-2"></div>
             </div>
 
-            <!-- Voice & Speaker Type matching video -->
+            <!-- Voice & Speaker Type -->
             <div class="surface-card bg-[#1C1816] border border-[#2F2825] rounded-2xl p-4 space-y-3">
               <h3 class="font-display font-semibold text-sm text-main text-stone-100 flex items-center gap-1.5">
                 <i data-lucide="mic" class="w-4 h-4 text-[#FF6338]"></i>
@@ -328,7 +328,7 @@
                 เลือกตัวละครเพื่อล็อกหน้าให้เหมือนเดิมทุกช็อต (แนบรูปนี้คู่กับรูปสินค้าใน Google Flow / Meta AI)
               </p>
 
-              <!-- Horizontal Scroll Character Carousel matching video -->
+              <!-- Horizontal Scroll Character Carousel -->
               <div id="char-carousel" class="flex items-stretch gap-2.5 overflow-x-auto no-scrollbar pb-1.5"></div>
 
               <!-- Hidden Upload Input -->
@@ -496,13 +496,13 @@
             </ol>
           </div>
 
-          <!-- Version A / Version B Switcher matching video -->
+          <!-- Version A / Version B Switcher -->
           <div class="grid grid-cols-2 gap-2 surface-card bg-[#1C1816] border border-[#2F2825] p-1.5 rounded-2xl">
             <button id="btn-ver-a" type="button" class="py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm transition">
-              เวอร์ชัน A (ป้ายยาธรรมชาติ)
+              เวอร์ชัน A (เล่าเป็นธรรมชาติ)
             </button>
             <button id="btn-ver-b" type="button" class="py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm transition">
-              เวอร์ชัน B (ฮุกแรง ปิดการขายไว)
+              เวอร์ชัน B (ฮุกแรง ตรงประเด็น)
             </button>
           </div>
 
@@ -627,7 +627,7 @@
               </div>
             </div>
 
-            <!-- Export Settings matching video (720x1280 vs Full HD 1080x1920 + Optional Audio) -->
+            <!-- Export Settings -->
             <div class="surface-card bg-[#1C1816] border border-[#2F2825] rounded-2xl p-4 space-y-3">
               <h3 class="font-display font-bold text-sm text-main text-stone-100">2. ตั้งค่าส่งออก (แนวตั้ง 9:16)</h3>
               <div class="grid grid-cols-2 gap-2">
@@ -895,23 +895,23 @@
       { id: 'trust', label: 'น่าเชื่อถือ' }
     ];
 
-    // 12 Video Styles matching Ploysri Studio video
+    // 12 Video Styles
     const VIDEO_STYLES = [
-      { id: 'UGC รีวิวแบบลงมือ', desc: 'ถือใช้จริงเหมือนคนซื้อรีวิวเอง' },
-      { id: 'กล่องสินค้า', desc: 'โฟกัสแพ็กเกจ ซูมเนื้อสินค้า' },
-      { id: 'ตลกน่ารัก', desc: 'สนุกเป็นกันเอง หยุดนิ้วดู' },
-      { id: 'ขายตรง', desc: 'บอกจุดเด่น+ราคาตรงไปตรงมา' },
+      { id: 'UGC รีวิวแบบลงมือ', desc: 'ถือใช้จริงเหมือนคนใช้งานเล่าเอง' },
+      { id: 'กล่องสินค้า', desc: 'โฟกัสดีไซน์แพ็กเกจ ซูมเนื้อสินค้า' },
+      { id: 'ตลกน่ารัก', desc: 'สนุกเป็นกันเอง หยุดนิ้วดูเพลิน' },
+      { id: 'ขายตรง', desc: 'บอกจุดเด่นและประโยชน์ตรงไปตรงมา' },
       { id: 'ขายแบบไม่ขาย', desc: 'เล่าชีวิตประจำวันแล้วป้ายยาเนียนๆ' },
-      { id: 'ให้ความรู้', desc: 'แชร์ทริกก่อนแนะนำสินค้า' },
+      { id: 'ให้ความรู้', desc: 'แชร์ทริกก่อนแนะนำตัวช่วย' },
       { id: 'แกะกล่อง', desc: 'Unbox ตื่นเต้น เห็นของจริงชัดๆ' },
       { id: 'ก่อน-หลัง', desc: 'เทียบ Before/After เห็นผลชัด' },
-      { id: 'เปรียบเทียบ', desc: 'เทียบให้เห็นว่าทำไมตัวนี้คุ้มกว่า' },
+      { id: 'เปรียบเทียบ', desc: 'เทียบให้เห็นว่าทำไมตัวนี้ใช้งานดีกว่า' },
       { id: 'ASMR', desc: 'เสียงแกะ เสียงสัมผัส ละมุนชัด' },
-      { id: 'ไลฟ์สด', desc: 'ฟีลแม่ค้าไลฟ์สดป้ายยาเร่งด่วน' },
+      { id: 'ไลฟ์สด', desc: 'ฟีลไลฟ์สดโชว์ของใกล้กล้องเร่งด่วน' },
       { id: 'สถานการณ์สมมติ', desc: 'เปิดด้วยปัญหาเจอจริงแล้วแก้ด้วยของนี้' }
     ];
 
-    // 4 Quick Duration Options matching video (15 / 20 / 30 / 60s)
+    // 4 Quick Duration Options (15 / 20 / 30 / 60s)
     const DURATION_OPTIONS = [
       { sec: 15, shots: 3, label: '15 วิ' },
       { sec: 20, shots: 3, label: '20 วิ' },
@@ -919,7 +919,7 @@
       { sec: 60, shots: 9, label: '60 วิ' }
     ];
 
-    // Speaker Origin / Subtitle Mode matching video
+    // Speaker Origin / Subtitle Mode
     const SPEAKER_ORIGINS = [
       { id: 'คนไทย', prompt: 'Thai speaker speaking natural casual Thai language' },
       { id: 'ต่างชาติ (ฝรั่ง)', prompt: 'Western creator speaking natural Thai with friendly accent' },
@@ -934,7 +934,7 @@
       'กระซิบ ASMR นุ่มๆ'
     ];
 
-    // 10 Built-in Characters to Lock Face (with crisp SVG portrait generator so user can save PNG!)
+    // 10 Built-in Characters to Lock Face
     const CHAR_PRESETS = [
       { id: 'prae', name: 'แพรว', role: 'สาวออฟฟิศ', gender: 'female', age: '26', bg: '#FFE4D6', hair: '#2C1E1A', skin: '#F4C7A9', outfit: '#FF6338', desc: '26-year-old Thai office woman named Prae, soft warm smile, natural everyday makeup, shoulder-length dark brown hair, smart-casual blouse' },
       { id: 'preem', name: 'พรีม', role: 'นักศึกษา', gender: 'female', age: '21', bg: '#FCE7F3', hair: '#3B2318', skin: '#F7D2BA', outfit: '#EC4899', desc: '21-year-old cheerful Thai university girl named Preem, bright eyes, light Korean makeup, sleek dark hair with soft bangs, cute pastel cardigan' },
@@ -1511,7 +1511,7 @@
             <div class="flex-1 min-w-0">
               <span class="text-[10px] text-[#FF6338] font-display font-semibold">สินค้าที่เลือกทำคลิป</span>
               <h3 class="font-display font-bold text-sm text-main text-stone-100 line-clamp-1">${escapeHtml(p.name)}</h3>
-              <p class="text-xs text-sub text-stone-400">฿${Number(p.price).toLocaleString()} · ขายแล้ว ${Number(p.sold || 0).toLocaleString()} ชิ้น</p>
+              <p class="text-xs text-sub text-stone-400">หมวด: ${escapeHtml(p.category)}</p>
             </div>
             <button type="button" onclick="switchTab('products')" class="shrink-0 px-3 py-1.5 rounded-xl bg-[#25201D] surface-soft border border-[#3A322E] text-xs font-display text-main text-stone-200 hover:border-[#FF6338]">
               เปลี่ยนสินค้า
@@ -1706,7 +1706,7 @@
       if (currentVal && state.presets[currentVal]) sel.value = currentVal;
     }
 
-    // ==================== 12 DISTINCT STYLE BLUEPRINTS ====================
+    // ==================== 12 DISTINCT STYLE BLUEPRINTS (NO PRICE / NO SALES / NO REVIEWS) ====================
     function cleanSpokenProductName(rawName) {
       let cleaned = String(rawName || 'สินค้าตัวนี้')
         .replace(/\[[^\]]*\]|\([^\)]*\)|【[^】]*】/g, ' ')
@@ -1727,6 +1727,8 @@
           spokenName,
           painPoint: 'แต่งหน้าออกไปไม่ทันไร หน้าเยิ้ม ตกร่อง สีดรอปหมด',
           wowProof: 'ปาดปุ๊บผิวเนียนกริบ สีละมุนเล่นแสง คุมมันติดทนทั้งวัน',
+          qualityDetail: 'เนื้อบางเบาเกลี่ยง่าย ไม่เป็นคราบระหว่างวัน แถมตลับพกเติมได้สะดวกมาก',
+          dailyValue: 'แต่งหน้าตอนเช้าครั้งเดียวก็เอาอยู่ทั้งวัน ประหยัดเวลาซับหน้าเติมแป้งไปเยอะเลย',
           demoAction: 'gently swatching and blending the makeup texture on skin in crisp natural daylight to prove smooth finish',
           shortBenefit: 'ผิวสวยฉ่ำละมุน ติดทนไม่เป็นคราบ'
         };
@@ -1736,6 +1738,8 @@
           spokenName,
           painPoint: 'ผิวโทรมแห้งกร้าน หรือทาอะไรก็เหนียวเหนอะหนะไม่สบายผิว',
           wowProof: 'เนื้อเกลี่ยง่าย ซึมไวไม่เหนียว ผิวดูนุ่มชุ่มชื้นขึ้นทันที',
+          qualityDetail: 'สัมผัสบางเบาอ่อนโยน ไม่กวนเมคอัพและไม่ทิ้งคราบเหนอะหนะไว้บนผิว',
+          dailyValue: 'หยิบใช้ได้ทุกวันทั้งเช้าและก่อนนอน หลอดเดียวจบช่วยดูแลผิวได้ครบจริงๆ',
           demoAction: 'applying a small amount onto the back of the hand and spreading smoothly to show fast-absorbing lightweight texture',
           shortBenefit: 'ซึมไวสบายผิว ใช้ได้ทุกวันไม่เหนอะ'
         };
@@ -1745,6 +1749,8 @@
           spokenName,
           painPoint: 'พกออกไปข้างนอกทีไรของเดิมงอแง แบตหมดไว หรือใช้งานไม่ทันใจ',
           wowProof: 'เครื่องแรงจริง ใช้งานเสถียร แบตอึดพกง่าย จบทุกสถานการณ์',
+          qualityDetail: 'งานประกอบแน่นหนา ขนาดกะทัดรัดจับถนัดมือ ใส่กระเป๋าพกไปไหนก็ไม่เกะกะ',
+          dailyValue: 'ชิ้นเดียวใช้ได้ทุกวันทั้งตอนทำงาน เดินทาง หรือออกไปข้างนอก ช่วยให้ชีวิตคล่องตัวขึ้นเยอะ',
           demoAction: 'switching the gadget on in real time, showing clear LED display, smooth buttons, and immediate working performance',
           shortBenefit: 'แรงจริง แบตอึด พกสะดวกจบในเครื่องเดียว'
         };
@@ -1754,6 +1760,8 @@
           spokenName,
           painPoint: 'ทำงานบ้านเหนื่อยแทบแย่ บ้านรก หรือของเดิมใช้ไม่ทนเอาซะเลย',
           wowProof: 'ช่วยทุ่นแรงไปเกินครึ่ง ใช้ง่ายคล่องมือ บ้านดูดีขึ้นทันตา',
+          qualityDetail: 'วัสดุแข็งแรงทำความสะอาดง่าย ดีไซน์คิดมาให้หยิบใช้สะดวกทุกมุมบ้าน',
+          dailyValue: 'มีติดบ้านไว้คือประหยัดทั้งเวลาและแรงงาน ใช้งานได้ยาวๆ แบบไม่หงุดหงิดเลย',
           demoAction: 'actively demonstrating how effortlessly the household item works in a real home corner with visible instant result',
           shortBenefit: 'ทุ่นแรง ใช้งานง่าย ชีวิตในบ้านสบายขึ้นเยอะ'
         };
@@ -1761,8 +1769,10 @@
       if (/เสื้อ|กางเกง|กระเป๋า|รองเท้า|หมวก|แฟชั่น/.test(text)) {
         return {
           spokenName,
-          painPoint: 'ซื้อมาทีไรทรงไม่เป๊ะ ผ้าบาง หรือแมตช์กับชุดที่มีไม่เข้ากัน',
-          wowProof: 'ทรงสวยเก็บหุ่น ผ้าดีเกินราคา ใส่สบายแมตช์ได้ทุกลุค',
+          painPoint: 'หยิบมาใส่ทีไรทรงไม่เป๊ะ ผ้าไม่สบาย หรือแมตช์กับชุดที่มีไม่เข้ากัน',
+          wowProof: 'ทรงสวยเก็บหุ่น เนื้อผ้าดีมาก ใส่สบายแมตช์ได้ทุกลุค',
+          qualityDetail: 'งานตัดเย็บเรียบร้อย รายละเอียดเนี๊ยบ สัมผัสนุ่มใส่ได้ทั้งวันไม่อึดอัด',
+          dailyValue: 'หยิบใส่ซ้ำได้บ่อยไม่มีเบื่อ จะลุควันทำงานหรือวันสบายๆ ก็เอาอยู่หมด',
           demoAction: 'showing the silhouette, fabric grain close-up, and natural try-on movement in soft daylight',
           shortBenefit: 'ทรงเป๊ะ ผ้าดี แมตช์ง่ายใส่ได้ทุกวัน'
         };
@@ -1772,6 +1782,8 @@
           spokenName,
           painPoint: 'นอนดึกทำงานหนัก ร่างกายล้าโทรม อยากดูแลตัวเองแบบง่ายๆ',
           wowProof: 'ทานง่ายมาก ไม่มีกลิ่นกวนใจ ชงหรือหยิบทานได้ทุกเช้าไม่เสียเวลา',
+          qualityDetail: 'ละลายง่ายหรือกลืนสบายคอ พกใส่กระเป๋าไปทานที่ทำงานก็สะดวกสุดๆ',
+          dailyValue: 'ช่วยให้ดูแลตัวเองได้ต่อเนื่องทุกวันแบบไม่ยุ่งยาก เข้ากับไลฟ์สไตล์คนยุ่งมาก',
           demoAction: 'neatly pouring or preparing a daily serving cleanly in bright morning light showing clarity and ease of use',
           shortBenefit: 'ทานง่าย ดูแลตัวเองได้ทุกวันแบบไม่ยุ่งยาก'
         };
@@ -1781,6 +1793,8 @@
           spokenName,
           painPoint: 'เลือกของให้ลูกทีไรก็กังวล กลัวไม่ปลอดภัยหรือระคายเคืองผิว',
           wowProof: 'อ่อนโยนปลอดภัย งานดีสะอาดน่าใช้ แม่ๆ ใช้แล้วสบายใจสุดๆ',
+          qualityDetail: 'สัมผัสนุ่มละมุน ออกแบบมาเพื่อความสะอาดและปลอดภัยโดยเฉพาะ หยิบใช้มือเดียวก็สะดวก',
+          dailyValue: 'ช่วยผ่อนแรงคุณแม่ในทุกวัน ใช้ได้บ่อยทั้งอยู่บ้านและพกออกนอกบ้าน',
           demoAction: 'showing the gentle soft material, clean hygienic seal, and safe thoughtful design in warm cozy daylight',
           shortBenefit: 'อ่อนโยน ปลอดภัย แม่ๆ วางใจได้เต็มร้อย'
         };
@@ -1790,16 +1804,20 @@
           spokenName,
           painPoint: 'หิวทีไรเบื่อเมนูเดิมๆ อยากได้ของอร่อยฟินๆ ติดบ้านไว้กินทันที',
           wowProof: 'เปิดมาคือหอมฟุ้ง รสชาติเข้มข้นกลมกล่อม กินเพลินจนหยุดไม่ได้',
+          qualityDetail: 'แพ็กมาอย่างดีปิดสนิทเก็บความหอมได้นาน จะกินคู่เมนูไหนก็อร่อยลงตัว',
+          dailyValue: 'มีติดครัวหรือโต๊ะทำงานไว้คือฟินได้ทุกมื้อ ไม่ต้องเสียเวลาเตรียมอะไรเยอะเลย',
           demoAction: 'scooping or pouring the food/drink up close to highlight appetizing texture, crunch, or rich aroma',
           shortBenefit: 'หอมเข้มข้น อร่อยเพลินจนต้องมีติดบ้าน'
         };
       }
       return {
         spokenName,
-        painPoint: 'เคยเสียเงินซื้อของคล้ายๆ กันมาหลายรอบแต่ยังไม่เจอตัวที่ถูกใจจริง',
-        wowProof: 'พอได้ลองตัวนี้คือจบเลย งานดี ใช้งานง่าย คุณภาพเกินราคาไปมาก',
+        painPoint: 'เคยลองใช้ของคล้ายๆ กันมาหลายแบบแต่ยังไม่เจอตัวที่ถูกใจจริง',
+        wowProof: 'พอได้ลองตัวนี้คือจบเลย งานดี ใช้งานง่าย ตอบโจทย์ครบมาก',
+        qualityDetail: 'ดีไซน์จับถนัดมือ วัสดุแน่นหนาและรายละเอียดงานเรียบร้อยน่าใช้สุดๆ',
+        dailyValue: 'เป็นชิ้นที่ได้หยิบใช้จริงแทบทุกวัน ช่วยให้ชีวิตประจำวันง่ายและสบายขึ้นเยอะเลย',
         demoAction: 'actively demonstrating the main feature of the product up close with smooth natural hand motion',
-        shortBenefit: 'คุณภาพเกินราคา ใช้จริงแล้วจบคุ้มมาก'
+        shortBenefit: 'งานดี ใช้งานง่าย ใช้จริงแล้วจบมาก'
       };
     }
 
@@ -1808,19 +1826,16 @@
     }
 
     function getStyleBlueprint(styleId, ctx) {
-      const { angle, priceText, origText, soldText, rating, discountPct, extraNote, setting, framing, variantSeed } = ctx;
+      const { angle, extraNote, setting, framing, variantSeed } = ctx;
       const name = angle.spokenName;
-      const promoLine = discountPct > 0
-        ? `ตอนนี้ลดตั้ง ${discountPct}% จาก ${origText} เหลือแค่ ${priceText}`
-        : `ค่าตัวแค่ ${priceText} เอง`;
       const mainProof = extraNote ? `${extraNote} แบบเห็นได้ชัดเลย` : angle.wowProof;
       const shortEdge = extraNote ? extraNote : angle.shortBenefit;
 
       const blueprints = {
         'UGC รีวิวแบบลงมือ': {
-          visualStyle: 'Authentic handheld smartphone UGC selfie-video, natural window daylight, relatable real-buyer energy, subtle organic camera movement',
+          visualStyle: 'Authentic handheld smartphone UGC selfie-video, natural window daylight, relatable real-user energy, subtle organic camera movement',
           audioStyle: 'Warm casual Thai smartphone mic voice, natural friendly cadence like talking to a close friend',
-          shotRoles: ['เปิดคลิปฮุกชวนหยุดนิ้ว', 'ลงมือลองใช้สดๆ ให้เห็นกับตา', 'ซูมพิสูจน์จุดว้าวใกล้ๆ', 'ย้ำความคุ้มกับรีวิวจริง', 'ปิดคลิปชี้พิกัดตะกร้าส้ม'],
+          shotRoles: ['เปิดคลิปฮุกชวนหยุดนิ้ว', 'ลงมือลองใช้สดๆ ให้เห็นกับตา', 'ซูมพิสูจน์จุดว้าวและรายละเอียด', 'สรุปความคุ้มจากการใช้งานจริง', 'ปิดคลิปชี้พิกัดตะกร้าส้ม'],
           camera: (pos) => {
             if (pos === 'open') return `Handheld selfie-angle ${framing} in ${setting}, creator leans slightly toward camera holding "${name}" with genuine excited "I have to tell you this" expression.`;
             if (pos === 'close') return `Friendly selfie-angle ${framing}, holding "${name}" beside cheek with satisfied smile and casually pointing down to the orange basket icon.`;
@@ -1829,37 +1844,37 @@
           },
           verA: {
             hook: pickVariant([
-              `สารภาพเลย... รู้งี้ซื้อ ${name} มาใช้ตั้งนานแล้ว!`,
+              `สารภาพเลย... รู้งี้หยิบ ${name} มาใช้ตั้งนานแล้ว!`,
               `ใครเบื่อปัญหา${angle.painPoint} หยุดดูตัวนี้ก่อนเลย!`,
-              `ใช้เองจนจะหมดแล้ว เพิ่งนึกได้ว่ายังไม่ได้ป้ายยา ${name} ตัวนี้!`
+              `ใช้เองทุกวันจนติดมือ เพิ่งนึกได้ว่ายังไม่ได้ป้ายยา ${name} ตัวนี้!`
             ], variantSeed),
             bodies: [
               `มาลองใช้ให้ดูสดๆ เลยนะ จุดที่ว้าวสุดคือ ${mainProof}`,
-              `ตอนแรกก็กลัวจะจกตา แต่ดูรีวิว ${rating} ดาวกับยอดขาย ${soldText} ชิ้น คือของจริงไม่จกตาเลย`,
-              `แล้วดูราคาสิ ${promoLine} คุณภาพขนาดนี้คือคุ้มเกินต้าน`
+              `ที่ชอบมากคือ ${angle.qualityDetail}`,
+              `บอกเลยว่าคุ้มค่ากับการมีติดไว้มาก เพราะ ${angle.dailyValue}`
             ],
-            cta: `ใครไม่อยากพลาดร้านแท้ กดพิกัดตะกร้าส้มด้านล่างได้เลย แปะไว้ให้แล้ว!`
+            cta: `ใครอยากลองใช้เหมือนกัน กดพิกัดตะกร้าส้มด้านล่างได้เลย แปะไว้ให้แล้ว!`
           },
           verB: {
             hook: pickVariant([
-              `ลองให้แล้วนะทุกคน! ${name} ที่คนกดไปแล้ว ${soldText} ชิ้น มันดีสมคำลือไหม?`,
+              `ลองใช้จริงให้ดูเลยทุกคน! ${name} ตัวนี้มันเวิร์กจริงไหม มาดูพร้อมกัน`,
               `อย่าเพิ่งเลื่อนผ่าน! ถ้ายังเจอปัญหา${angle.painPoint} ต้องดูให้จบ`,
-              `ขอพูดตรงๆ แบบคนจ่ายเงินซื้อเอง... ${name} ตัวนี้เกินคาดมาก!`
+              `ขอเล่าตรงๆ จากคนใช้เองทุกวัน... ${name} ตัวนี้เกินคาดมาก!`
             ], variantSeed),
             bodies: [
               `เทสต์ให้ดูชัดๆ ไม่มีตัดต่อหลอก ${mainProof}`,
-              `เทียบกับที่เคยซื้อมาหลายตัว ตัวนี้คือจบสุด ได้ครบเรื่อง ${shortEdge}`,
-              `จ่ายแค่ ${priceText} แต่ได้ของระดับ ${rating} ดาว คือไม่รู้จะติตรงไหน`
+              `สิ่งที่ทำให้หลงรักคือได้ครบเรื่อง ${shortEdge} แถม ${angle.qualityDetail}`,
+              `พูดได้เต็มปากว่าใช้คุ้มมาก เพราะ ${angle.dailyValue}`
             ],
-            cta: `ของแท้ส่งไว กดตะกร้าส้มด้านล่างไว้ก่อนโปรเปลี่ยนราคานะ!`
+            cta: `แปะพิกัดไว้ให้ที่ตะกร้าส้มด้านล่างแล้ว กดเข้าไปดูรายละเอียดต่อได้เลยนะ!`
           },
-          hashtags: '#รีวิวใช้จริง #ของดีบอกต่อ #ป้ายยาShopee #UGCรีวิว'
+          hashtags: '#ใช้จริงบอกต่อ #ของดีบอกต่อ #ป้ายยาShopee #UGC'
         },
 
         'กล่องสินค้า': {
           visualStyle: 'Sleek commercial studio product film, crisp macro lens, silky slow-pan and soft specular highlights, luxury minimalist lighting',
           audioStyle: 'Smooth refined studio voiceover with calm confident pacing',
-          shotRoles: ['เปิดช็อตฮีโร่โชว์ดีไซน์เต็มตา', 'แพนกล้องช้าๆ ซูมงานแพ็กเกจ', 'มาโครโชว์เนื้อสัมผัส/รายละเอียด', 'โชว์จุดเด่นที่ทำให้แตกต่าง', 'ปิดช็อตพรีเมียมพร้อมราคาโปร'],
+          shotRoles: ['เปิดช็อตฮีโร่โชว์ดีไซน์เต็มตา', 'แพนกล้องช้าๆ ซูมงานแพ็กเกจ', 'มาโครโชว์เนื้อสัมผัส/รายละเอียด', 'สรุปความคุ้มค่าในงานดีไซน์และฟังก์ชัน', 'ปิดช็อตพรีเมียมพร้อมชี้พิกัด'],
           camera: (pos) => {
             if (pos === 'open') return `Cinematic slow push-in macro hero shot of "${name}" standing on a clean architectural surface with soft rim lighting.`;
             if (pos === 'close') return `Elegant centered product beauty shot of "${name}" with warm floating light bokeh and clean lower frame for CTA.`;
@@ -1868,35 +1883,35 @@
           },
           verA: {
             hook: pickVariant([
-              `ซูมให้ดูความสวยทุกมุม! ${name} แพ็กเกจดีไซน์คือจึ้งเกินราคามาก`,
-              `แค่เห็นงานแพ็กเกจก็ใจละลายแล้ว... นี่คือ ${name} ตัวฮิตที่ใครก็ถามหา`
+              `ซูมให้ดูความสวยทุกมุม! ${name} ดีไซน์งานจริงคือจึ้งมาก`,
+              `แค่เห็นงานแพ็กเกจก็ใจละลายแล้ว... นี่คือ ${name} ที่ออกแบบมาเพื่อใช้งานจริง`
             ], variantSeed),
             bodies: [
               `ดูดีเทลใกล้ๆ สิ งานเนี๊ยบทุกจุด แถมจุดเด่นคือ ${mainProof}`,
-              `ไม่ได้มีดีแค่สวยนะ ยอดขายจริงทะลุ ${soldText} ชิ้น การันตีด้วย ${rating} ดาว`,
-              `คุ้มแบบไม่ต้องคิดเยอะ ${promoLine}`
+              `นอกจากหน้าตาดูดีแล้ว ${angle.qualityDetail}`,
+              `ครบทั้งดีไซน์และฟังก์ชันแบบนี้ ${angle.dailyValue}`
             ],
             cta: `ดูรายละเอียดและเลือกแบบที่ชอบได้ที่ตะกร้าส้มด้านล่างเลยค่ะ`
           },
           verB: {
             hook: pickVariant([
-              `ตรงปกแบบ 10 เต็ม 10! พาซูม ${name} แบบใกล้ชิดทุกดีเทล`,
-              `ความพรีเมียมในงบแค่ ${priceText}! มาดูของจริง ${name} กันใกล้ๆ`
+              `สวยตรงปกแบบ 10 เต็ม 10! พาซูม ${name} แบบใกล้ชิดทุกดีเทล`,
+              `งานดีไซน์ที่คิดมาเพื่อคนใช้งานจริง มาดูของจริง ${name} กันใกล้ๆ`
             ], variantSeed),
             bodies: [
               `โฟกัสชัดๆ ที่ตัวงานและสัมผัสจริง ${mainProof}`,
-              `มาตรฐานร้านแท้ รีวิวแน่น ${rating} ดาว คนซื้อซ้ำกันเพียบ`,
-              `ช่วงนี้มีโปร ${promoLine} น่าเก็บมาก`
+              `ใส่ใจรายละเอียดทุกจุด ${angle.qualityDetail}`,
+              `หยิบใช้เมื่อไหร่ก็รู้สึกดี ${angle.dailyValue}`
             ],
-            cta: `กดดูตัวเลือกและสั่งของแท้ที่ตะกร้าส้มด้านล่างได้เลย!`
+            cta: `กดดูตัวเลือกและรายละเอียดเพิ่มเติมที่ตะกร้าส้มด้านล่างได้เลย!`
           },
-          hashtags: '#ซูมสินค้า #สวยตรงปก #ป้ายยาShopee #ShopeeMall'
+          hashtags: '#ซูมสินค้า #สวยตรงปก #ป้ายยาShopee #ดีไซน์มินิมอล'
         },
 
         'ตลกน่ารัก': {
           visualStyle: 'Playful comedic TikTok vertical edit, snappy punch-in zoom on expressive funny reactions, bright cheerful lighting, high personality',
           audioStyle: 'Cheeky upbeat Thai conversational tone with playful comic timing',
-          shotRoles: ['เปิดมุกหน้าเหวอหยุดนิ้ว', 'ลองใช้แบบยังไม่เชื่อสายตา', 'ช็อตอึ้งตาโตโดนตกเต็มๆ', 'แซวตัวเองเรื่องเสียตังค์อย่างคุ้ม', 'ชวนคนดูโดนตกไปด้วยกัน'],
+          shotRoles: ['เปิดมุกหน้าเหวอหยุดนิ้ว', 'ลองใช้แบบยังไม่เชื่อสายตา', 'ช็อตอึ้งตาโตโดนตกเต็มๆ', 'สารภาพว่าทำไมถึงวางไม่ลง', 'ชวนคนดูโดนตกไปด้วยกัน'],
           camera: (pos) => {
             if (pos === 'open') return `Quick comedic punch-in zoom on creator's dramatic wide-eyed face in ${setting}, clutching "${name}" like a guilty pleasure.`;
             if (pos === 'close') return `Playful cheeky wink and dramatic double-point downward to the basket while hugging "${name}" happily.`;
@@ -1905,36 +1920,36 @@
           },
           verA: {
             hook: pickVariant([
-              `ปากบอกไม่ซื้อๆ... สุดท้ายพ่ายแพ้ให้ ${name} จนได้แม่!`,
-              `ใครเป็นเหมือนกันบ้าง แค่กดเข้ามาดูเล่นๆ รู้ตัวอีกที ${name} มาอยู่หน้าบ้านแล้ว!`,
-              `ห้ามดูคลิปนี้ถ้าไม่อยากเสียตังค์... เพราะ ${name} มันป้ายยาตัวเองเก่งมาก!`
+              `ตอนแรกก็ว่าจะไม่สนใจ... สุดท้ายพ่ายแพ้ให้ ${name} จนได้แม่!`,
+              `ใครเป็นเหมือนกันบ้าง แค่ลองจับดูเล่นๆ รู้ตัวอีกทีก็ขาด ${name} ไม่ได้แล้ว!`,
+              `ห้ามดูคลิปนี้ถ้าไม่อยากโดนตก... เพราะ ${name} มันใช้งานเพลินเกินห้ามใจมาก!`
             ], variantSeed),
             bodies: [
               `ตอนแรกก็ลองใช้แบบงั้นๆ แหละ แต่เฮ้ย! ${mainProof} เฉยเลย`,
-              `มิน่าล่ะขายไปตั้ง ${soldText} ชิ้น ใครลองก็รอดยากจริงๆ`,
-              `แล้วราคาจะน่ารักไปไหน ${promoLine} แพ้ทางเลยทีนี้`
+              `แถม ${angle.qualityDetail} แบบงงๆ`,
+              `สรุปคือติดหนึบไปแล้วจ้า ${angle.dailyValue}`
             ],
-            cta: `มาโดนตกเป็นเพื่อนกันเถอะ กดตะกร้าส้มด้านล่างเลย อย่าปล่อยให้ฉันเสียตังค์คนเดียว!`
+            cta: `มาโดนตกเป็นเพื่อนกันเถอะ พิกัดอยู่ตรงตะกร้าส้มด้านล่างนะ!`
           },
           verB: {
             hook: pickVariant([
               `เตือนด้วยความหวังดี! อย่าเผลอลอง ${name} เดี๋ยวจะติดใจจนวางไม่ลงแบบฉัน`,
-              `ขอโทษกระเป๋าตังค์ด้วยนะ... แต่ ${name} ตัวนี้มันคุ้มเกินจะอดใจไหว!`
+              `รู้ตัวอีกทีก็หยิบ ${name} มาใช้ทุกวันแบบอัตโนมัติไปแล้วแม่!`
             ], variantSeed),
             bodies: [
-              `ดูตอนใช้จริงสิแม่! ${mainProof} จนต้องร้องอู้หูว`,
-              `รีวิว ${rating} ดาวไม่ได้อวยกันเองนะ มันดีจริงแบบงงๆ`,
-              `ราคาแค่ ${priceText} ถูกกว่าไปกินชานมไม่กี่แก้วอีก!`
+              `ดูตอนใช้จริงสิ! ${mainProof} จนต้องร้องอู้หูว`,
+              `ความดีงามคือ ${angle.qualityDetail}`,
+              `มีไว้แล้วชีวิตแฮปปี้ขึ้นจริง ${angle.dailyValue}`
             ],
-            cta: `ป้ายยาสำเร็จแล้ว 1 อัตรา จิ้มตะกร้าส้มด้านล่างด่วนๆ เลย!`
+            cta: `ป้ายยาสำเร็จแล้ว 1 อัตรา จิ้มตะกร้าส้มด้านล่างไปดูต่อได้เลย!`
           },
-          hashtags: '#โดนตกจนได้ #รีวิวสายฮา #ป้ายยา #ShopeeVideo'
+          hashtags: '#โดนตกจนได้ #ป้ายยาสายฮา #ของมันต้องมี #ShopeeVideo'
         },
 
         'ขายตรง': {
           visualStyle: 'High-converting direct-response commercial style, crisp bright lighting, strong eye-contact, unmistakable visual proof of value',
           audioStyle: 'Confident, clear, persuasive Thai voice with energetic punchy pacing',
-          shotRoles: ['ยิงข้อเสนอ+จุดขายแรงใน 3 วิ', 'พิสูจน์จุดแข็งที่แก้ปัญหาตรงจุด', 'โชว์ผลลัพธ์ชัดไม่เสียเวลา', 'ย้ำยอดขายและรีวิวการันตี', 'ปิดการขายด่วน ชี้ตะกร้าส้ม'],
+          shotRoles: ['เปิดตรงประเด็นปัญหาและทางออก', 'พิสูจน์จุดแข็งที่แก้ปัญหาตรงจุด', 'โชว์รายละเอียดงานและคุณภาพจริง', 'สรุปเหตุผลที่ใช้งานคุ้มระยะยาว', 'ปิดท้ายชี้พิกัดตะกร้าส้มชัดเจน'],
           camera: (pos) => {
             if (pos === 'open') return `Sharp direct-to-camera ${framing} shot in crisp bright lighting, confident presenter holds "${name}" clearly at chest level.`;
             if (pos === 'close') return `Assertive smiling presenter holds "${name}" steady and points decisively downward toward the orange basket CTA.`;
@@ -1943,29 +1958,29 @@
           },
           verA: {
             hook: pickVariant([
-              `จบปัญหา${angle.painPoint} ในงบแค่ ${priceText}! ด้วย ${name} ชิ้นนี้`,
-              `ไม่ต้องลองผิดลองถูกแล้ว! ถ้ามองหาของดีคุ้มราคา เลือก ${name} จบในตัวเดียว`
+              `จบปัญหา${angle.painPoint} ได้ง่ายๆ ด้วย ${name} ชิ้นนี้เลย!`,
+              `ไม่ต้องลองผิดลองถูกแล้ว! ถ้ามองหาตัวช่วยที่ใช้งานจบ เลือก ${name} ตัวนี้เลย`
             ], variantSeed),
             bodies: [
-              `ข้อดีชัดๆ เลยคือ ${mainProof}`,
-              `การันตีจากผู้ซื้อจริงกว่า ${soldText} ชิ้น คะแนนสูงถึง ${rating} ดาว`,
-              `พิเศษตอนนี้ ${promoLine} คุ้มที่สุดในช่วงนี้แล้ว`
+              `ข้อดีชัดๆ ที่เห็นทันทีคือ ${mainProof}`,
+              `นอกจากนี้ ${angle.qualityDetail}`,
+              `เรียกว่ามีติดไว้ชิ้นเดียวคุ้มยาวๆ เพราะ ${angle.dailyValue}`
             ],
-            cta: `กดสั่งของแท้ส่งไวได้ที่ตะกร้าส้มด้านล่างทันที!`
+            cta: `กดเข้าไปดูรายละเอียดเพิ่มเติมได้ที่ตะกร้าส้มด้านล่างทันที!`
           },
           verB: {
             hook: pickVariant([
-              `คุ้มกว่านี้ไม่มีแล้ว! ${name} ตัวท็อปยอดขาย ${soldText} ชิ้น เหลือแค่ ${priceText}`,
-              `3 เหตุผลที่คนแห่กด ${name} จนยอดขายพุ่ง ${soldText} ชิ้น!`
+              `3 เหตุผลที่ ${name} กลายเป็นชิ้นที่หยิบใช้บ่อยที่สุดในบ้าน!`,
+              `สรุปชัดๆ ทำไม ${name} ถึงตอบโจทย์การใช้งานทุกวันได้ดีขนาดนี้!`
             ], variantSeed),
             bodies: [
               `หนึ่งคือใช้งานเห็นผลจริง ${mainProof}`,
-              `สองคือร้านแท้เชื่อถือได้ รีวิวเต็ม ${rating} ดาวตรงปก`,
-              `สามคือราคาโปรตอนนี้ ${promoLine} ประหยัดไปเยอะมาก`
+              `สองคือเรื่องคุณภาพ ${angle.qualityDetail}`,
+              `สามคือใช้ได้บ่อยและตอบโจทย์ระยะยาว ${angle.dailyValue}`
             ],
-            cta: `ไม่ต้องรอให้ของหมด กดสั่งเลยที่ตะกร้าส้มด้านล่างตอนนี้!`
+            cta: `ใครกำลังหาตัวช่วยจบๆ แบบนี้ กดที่ตะกร้าส้มด้านล่างได้เลย!`
           },
-          hashtags: '#โปรเด็ดShopee #ของดีราคาคุ้ม #ปักพิกัด #ShopeeAffiliate'
+          hashtags: '#ของดีบอกต่อ #ปักพิกัด #ใช้งานจริง #ShopeeAffiliate'
         },
 
         'ขายแบบไม่ขาย': {
@@ -1986,9 +2001,9 @@
             bodies: [
               `ไม่ได้ตั้งใจจะมาป้ายยานะ แต่ชอบฟีลตอนหยิบมาใช้ทุกวันเพราะ ${mainProof}`,
               `ตั้งแต่มีตัวนี้คือลืมปัญหา${angle.painPoint} ไปเลย`,
-              `แถมราคาน่ารักมาก แค่ ${priceText} เอง ใช้คุ้มสุดๆ`
+              `ยิ่งใช้ยิ่งชอบเพราะ ${angle.dailyValue}`
             ],
-            cta: `เผื่อใครกำลังหาอยู่ เดี๋ยวแปะพิกัดร้านที่ซื้อไว้ให้เบาๆ ตรงตะกร้าส้มด้านล่างนะคะ`
+            cta: `เผื่อใครกำลังหาอยู่ เดี๋ยวแปะพิกัดไว้ให้เบาๆ ตรงตะกร้าส้มด้านล่างนะคะ`
           },
           verB: {
             hook: pickVariant([
@@ -1997,8 +2012,8 @@
             ], variantSeed),
             bodies: [
               `ชอบมากตรงที่ ${mainProof} มันพอดีกับไลฟ์สไตล์เรามาก`,
-              `ใช้ซ้ำมาตลอดเพราะมันสบายใจเรื่อง ${shortEdge}`,
-              `เห็นตอนนี้มีโปร ${promoLine} ด้วยนะ คุ้มมาก`
+              `รายละเอียดก็ดีด้วยนะ ${angle.qualityDetail}`,
+              `กลายเป็นของติดมือไปแล้วเพราะ ${angle.dailyValue}`
             ],
             cta: `แปะพิกัดไว้ให้เงียบๆ ที่ตะกร้าล่าง เผื่อใครอยากลองใช้เหมือนกันค่ะ`
           },
@@ -2008,7 +2023,7 @@
         'ให้ความรู้': {
           visualStyle: 'Clean trustworthy edu-creator aesthetic, balanced studio daylight, clear instructive gestures, easy-to-follow visual demonstration',
           audioStyle: 'Calm knowledgeable friendly Thai teacher/expert tone, clear articulation',
-          shotRoles: ['เปิดด้วยความเข้าใจผิดที่คนพลาดบ่อย', 'บอกเคล็ดลับวิธีเลือก/วิธีใช้ที่ถูก', 'สาธิตจริงด้วยสินค้าตัวช่วย', 'สรุปเหตุผลเชิงความคุ้มค่า', 'ชี้พิกัดให้ไปลองทำตาม'],
+          shotRoles: ['เปิดด้วยความเข้าใจผิดที่คนพลาดบ่อย', 'บอกเคล็ดลับวิธีเลือก/วิธีใช้ที่ถูก', 'สาธิตจริงด้วยสินค้าตัวช่วย', 'สรุปเหตุผลเชิงความคุ้มค่าในการใช้งาน', 'ชี้พิกัดให้ไปลองทำตาม'],
           camera: (pos) => {
             if (pos === 'open') return `Clean waist-up educational creator shot in ${setting}, friendly knowledgeable smile gesturing thoughtfully while sharing a quick tip.`;
             if (pos === 'close') return `Trustworthy smiling creator holding "${name}" neatly, gesturing politely toward the link below.`;
@@ -2018,34 +2033,34 @@
           verA: {
             hook: pickVariant([
               `หลายคนยังไม่รู้! ทำไมเจอปัญหา${angle.painPoint} แก้ยังไงก็ไม่หายสักที`,
-              `ทริก 10 วิก่อนเสียเงินซื้อ! ดูจุดนี้ให้เป็น รับรองได้ของดีแน่นอน`
+              `ทริก 10 วิที่ควรรู้ก่อนเลือกใช้! ดูจุดนี้ให้เป็น ชีวิตง่ายขึ้นเยอะเลย`
             ], variantSeed),
             bodies: [
               `เคล็ดลับง่ายๆ คือให้เลือกตัวที่ตอบโจทย์เรื่อง ${shortEdge} จริงๆ`,
-              `อย่าง ${name} ตัวนี้ที่ลองคัดมาให้ดู จุดเด่นคือ ${mainProof}`,
-              `มีคนใช้จริงการันตีแล้วกว่า ${soldText} ชิ้น รีวิว ${rating} ดาว ในงบ ${priceText}`
+              `อย่าง ${name} ตัวนี้ที่หยิบมาสาธิตให้ดู จุดเด่นคือ ${mainProof}`,
+              `เหตุผลที่ใช้งานได้คุ้มยาวๆ เลยก็คือ ${angle.qualityDetail} และ ${angle.dailyValue}`
             ],
             cta: `เซฟทริกนี้เก็บไว้ใช้ได้เลย ส่วนพิกัด ${name} แปะไว้ให้ที่ตะกร้าส้มด้านล่างนะคะ`
           },
           verB: {
             hook: pickVariant([
-              `หยุดทำแบบนี้ถ้าไม่อยากเสียเงินฟรี! มาเช็กวิธีเลือกให้ตรงจุดกัน`,
-              `รู้ทริกนี้แล้วชีวิตง่ายขึ้นเยอะ ใครเจอปัญหา${angle.painPoint} ลองดูเลย`
+              `หยุดทำแบบเดิมถ้ายังเจอปัญหา${angle.painPoint}! มาเช็กวิธีเลือกให้ตรงจุดกัน`,
+              `รู้ทริกนี้แล้วชีวิตง่ายขึ้นเยอะ ใครเจอปัญหา${angle.painPoint} ลองปรับตามนี้ดูเลย`
             ], variantSeed),
             bodies: [
               `หัวใจหลักเลยคือต้องได้ของที่ ${mainProof}`,
               `สาธิตให้ดูกับ ${name} ตัวนี้เลยว่าเวลาเลือกถูกตัวมันต่างกันแค่ไหน`,
-              `แถมไม่ต้องจ่ายแพง เพราะ ${promoLine} เท่านั้น`
+              `ข้อดีที่ทำให้ใช้ได้คุ้มทุกวันคือ ${angle.qualityDetail} แถม ${angle.dailyValue}`
             ],
             cta: `ลองเอาไปปรับใช้ดูนะ แปะพิกัดตัวช่วยไว้ให้แล้วที่ตะกร้าส้มด้านล่าง!`
           },
-          hashtags: '#ทริคดีๆ #แชร์เคล็ดลับ #ความรู้คู่ช้อป #ป้ายยาShopee'
+          hashtags: '#ทริคดีๆ #แชร์เคล็ดลับ #ความรู้คู่การใช้งาน #ป้ายยาShopee'
         },
 
         'แกะกล่อง': {
           visualStyle: 'Exciting fresh parcel unboxing POV, crisp cutting delivery tape, lifting lid to reveal brand-new product, genuine first-impression thrill',
           audioStyle: 'Excited authentic Thai unboxing voice with crisp cardboard & seal sounds',
-          shotRoles: ['กรีดกล่องพัสดุสดๆ ร้อนๆ', 'เปิดกล่องลุ้นของจริงข้างใน', 'หยิบสินค้าออกมาซูมทุกด้าน', 'ลองแกะซีลเทสต์ครั้งแรกสดๆ', 'สรุปความตรงปก + พิกัดร้านแท้'],
+          shotRoles: ['กรีดกล่องพัสดุสดๆ ร้อนๆ', 'เปิดกล่องลุ้นของจริงข้างใน', 'หยิบสินค้าออกมาซูมทุกด้าน', 'ลองแกะซีลเทสต์ครั้งแรกสดๆ', 'สรุปความประทับใจ + ชี้พิกัด'],
           camera: (pos) => {
             if (pos === 'open') return `Top-down POV shot on clean desk in ${setting}, hands eagerly cutting open a fresh parcel box to unveil "${name}".`;
             if (pos === 'close') return `Delighted creator holding the freshly unboxed "${name}" proudly beside the open box, smiling and pointing down to basket.`;
@@ -2055,28 +2070,28 @@
           verA: {
             hook: pickVariant([
               `พัสดุที่รอคอยมาถึงแล้ว! มาแกะกล่อง ${name} พร้อมกันเลยว่าจะตรงปกไหม`,
-              `ของมาส่งปุ๊บแกะปั๊บ! สั่ง ${name} ตามกระแส มาลุ้นของจริงกัน`
+              `ของมาส่งปุ๊บแกะปั๊บ! ลุ้นเปิดกล่อง ${name} ไปพร้อมกันเลยค่ะ`
             ], variantSeed),
             bodies: [
-              `เปิดกล่องมาคือแพ็กแน่นหนามาก ดูของจริงใกล้ๆ สิ งานสวยเกินราคาไปเยอะ!`,
+              `เปิดกล่องมาคือแพ็กแน่นหนามาก ดูของจริงใกล้ๆ สิ ${angle.qualityDetail}`,
               `ลองเทสต์ครั้งแรกสดๆ เลยนะ โอ้โห ${mainProof}`,
-              `ทั้งหมดนี้ ${promoLine} บอกเลยว่าตรงปกไม่ผิดหวัง`
+              `บอกเลยว่าตรงปกไม่ผิดหวัง ${angle.dailyValue}`
             ],
-            cta: `ร้านนี้ส่งไวได้ของแท้แน่นอน แปะพิกัดไว้ให้ที่ตะกร้าส้มด้านล่างแล้วค่ะ!`
+            cta: `ใครอยากลองแกะกล่องฟินๆ แบบนี้ แปะพิกัดไว้ให้ที่ตะกร้าส้มด้านล่างแล้วค่ะ!`
           },
           verB: {
             hook: pickVariant([
-              `แกะกล่องสดๆ! ${name} ตัวดังยอดขาย ${soldText} ชิ้น เปิดมาจะว้าวแค่ไหน`,
-              `แกะให้ดูแบบไม่กั๊ก! กด ${name} มาในงบ ${priceText} มาดูข้างในกัน`
+              `แกะกล่องสดๆ! มาดูของจริง ${name} กันเลยว่าเปิดมาจะว้าวแค่ไหน`,
+              `แกะให้ดูแบบไม่กั๊ก! มาส่องข้างในกล่อง ${name} ไปพร้อมกัน`
             ], variantSeed),
             bodies: [
-              `แกะซีลออกมาคือประทับใจตั้งแต่แรกจับ แพ็กเกจดูแพงมาก`,
-              `พอลองใช้งานจริงปุ๊บเข้าใจเลยว่าทำไมคนชอบ ${mainProof}`,
-              `รีวิว ${rating} ดาวคือสมมงจริงๆ คุ้มทุกบาท`
+              `แกะซีลออกมาคือประทับใจตั้งแต่แรกจับ ${angle.qualityDetail}`,
+              `พอลองใช้งานจริงปุ๊บเข้าใจเลยว่าทำไมถึงน่าใช้ ${mainProof}`,
+              `สมกับที่รอคอยมาก ${angle.dailyValue}`
             ],
-            cta: `ใครอยากได้ร้านแท้ตรงปกแบบนี้ กดตามพิกัดตะกร้าส้มด้านล่างได้เลย!`
+            cta: `ใครอยากได้ของตรงปกแบบนี้ กดดูพิกัดที่ตะกร้าส้มด้านล่างได้เลย!`
           },
-          hashtags: '#แกะกล่อง #Unboxing #รีวิวพัสดุ #ของตรงปก'
+          hashtags: '#แกะกล่อง #Unboxing #เปิดพัสดุ #ของตรงปก'
         },
 
         'ก่อน-หลัง': {
@@ -2097,7 +2112,7 @@
             bodies: [
               `เดี๋ยวลงมือใช้ ${name} ให้ดูสดๆ ตรงนี้เลย ไม่มีเอฟเฟกต์หลอกแน่นอน`,
               `ทาด้า! ดูผลหลังใช้สิ ${mainProof} ต่างกันแบบเห็นชัดมาก`,
-              `เห็นผลขนาดนี้แต่ ${promoLine} คุ้มจนต้องซื้อตุนไว้เลย`
+              `พอเห็นผลชัดแบบนี้ก็รู้เลยว่า ${angle.dailyValue}`
             ],
             cta: `ใครอยากเห็นความต่างแบบนี้กับตัวเอง กดพิกัดตะกร้าส้มด้านล่างได้เลย!`
           },
@@ -2109,48 +2124,48 @@
             bodies: [
               `เริ่มจากสภาพจริงก่อนใช้ แล้วลงมือใช้ ${name} ให้เห็นชัดๆ`,
               `ดูผลลัพธ์หลังใช้ทันทีสิ! ${mainProof} คือจึ้งเกินคาด`,
-              `มิน่าล่ะขายไปแล้ว ${soldText} ชิ้น ค่าตัวแค่ ${priceText} เอง`
+              `แถม ${angle.qualityDetail} ทำให้หยิบใช้ซ้ำได้ทุกวันเลย`
             ],
             cta: `ผลลัพธ์ชัดคาตาขนาดนี้ กดพิกัดตะกร้าส้มด้านล่างไปลองเองเลย!`
           },
-          hashtags: '#ก่อนหลัง #BeforeAfter #รีวิวเห็นผลจริง #ป้ายยาShopee'
+          hashtags: '#ก่อนหลัง #BeforeAfter #เห็นผลจริง #ป้ายยาShopee'
         },
 
         'เปรียบเทียบ': {
           visualStyle: 'Sharp side-by-side comparison review, clear visual contrast between ordinary old alternative vs this upgraded winner, decisive reviewer body language',
-          audioStyle: 'Objective sharp Thai reviewer voice contrasting pros, cons, and value clearly',
-          shotRoles: ['เปิดโจทย์เทียบ "แบบเดิม vs ตัวนี้"', 'ชี้จุดอ่อนของแบบเดิมที่คนเบื่อ', 'โชว์จุดที่ตัวนี้ชนะขาดลอย', 'เทียบราคาและความคุ้มค่า', 'ฟันธงผู้ชนะ + ปักพิกัด'],
+          audioStyle: 'Objective sharp Thai reviewer voice contrasting pros, cons, and practical value clearly',
+          shotRoles: ['เปิดโจทย์เทียบ "แบบเดิม vs ตัวนี้"', 'ชี้จุดอ่อนของแบบเดิมที่คนเบื่อ', 'โชว์จุดที่ตัวนี้ทำได้ดีกว่าชัดเจน', 'สรุปความต่างในการใช้งานจริง', 'ฟันธงผู้ชนะ + ปักพิกัด'],
           camera: (pos) => {
             if (pos === 'open') return `Balanced medium shot in ${setting}, creator weighs two choices with hand gestures while spotlighting "${name}" as the standout contender.`;
             if (pos === 'close') return `Decisive thumbs-up holding the winning "${name}" proudly, pointing straight down to the orange basket.`;
             if (pos === 'detail') return `Clear comparison close-up ${angle.demoAction} proving how "${name}" beats ordinary alternatives effortlessly.`;
-            return `Analytical trustworthy medium shot, creator nods decisively while showing off the value of "${name}".`;
+            return `Analytical trustworthy medium shot, creator nods decisively while showing off the practical advantages of "${name}".`;
           },
           verA: {
             hook: pickVariant([
-              `เทียบให้จบในคลิปเดียว! แบบเดิมที่เคยใช้ กับ ${name} ตัวไหนคุ้มเงินกว่า?`,
+              `เทียบให้จบในคลิปเดียว! แบบเดิมที่เคยใช้ กับ ${name} ตัวไหนตอบโจทย์กว่า?`,
               `รู้งี้เปลี่ยนมาใช้ ${name} ตั้งนานแล้ว! มาเทียบให้เห็นชัดๆ ว่าต่างกันตรงไหน`
             ], variantSeed),
             bodies: [
               `แบบเดิมที่เคยใช้ชอบติดปัญหา${angle.painPoint} แต่พอมาจับตัวนี้คือ ${mainProof}`,
-              `เทียบคุณภาพกับคะแนนรีวิว ${rating} ดาวจากคนซื้อ ${soldText} ชิ้น ตัวนี้กินขาด`,
-              `ยิ่งเทียบราคาคือชนะขาดเลย เพราะ ${promoLine}`
+              `เทียบรายละเอียดงานกันชัดๆ ตัวนี้กินขาดเพราะ ${angle.qualityDetail}`,
+              `พอเอามาใช้ในชีวิตประจำวันยิ่งเห็นความต่าง ${angle.dailyValue}`
             ],
             cta: `สรุปฟันธงให้ ${name} ชนะขาด! ใครจะย้ายค่ายมาใช้ด้วยกัน กดตะกร้าส้มด้านล่างเลย`
           },
           verB: {
             hook: pickVariant([
-              `หยุดก่อนซื้อ! เทียบให้ดูชัดๆ ทำไมคนแห่เปลี่ยนมาใช้ ${name} กันหมด`,
-              `จ่ายแพงกว่าไปทำไม? เทียบ ${name} งบ ${priceText} กับของแพงๆ ให้ดูเลย`
+              `เทียบให้ดูชัดๆ ทำไมพอได้ลอง ${name} แล้วถึงไม่อยากกลับไปใช้แบบเดิมอีก`,
+              `ต่างกันแค่ไหน? ลองเทียบแบบเดิมกับ ${name} ให้เห็นจะๆ ในคลิปนี้เลย`
             ], variantSeed),
             bodies: [
               `เทียบให้เห็น 1 ต่อ 1 เลยนะ เรื่อง ${shortEdge} ตัวนี้ทำถึงมาก`,
-              `ใช้งานจริงคือ ${mainProof} แทบไม่แพ้ตัวแพงๆ เลย`,
-              `ประหยัดเงินในกระเป๋าไปเยอะ เพราะตอนนี้ ${promoLine}`
+              `ใช้งานจริงคือ ${mainProof} สบายใจกว่าเดิมเยอะเลย`,
+              `โดยรวมใช้งานได้ลงตัวกว่ามาก ${angle.dailyValue}`
             ],
-            cta: `ตัดสินใจง่ายขึ้นเยอะเลยใช่ไหม กดตัวชนะได้ที่ตะกร้าส้มด้านล่างเลย!`
+            cta: `ตัดสินใจง่ายขึ้นเยอะเลยใช่ไหม กดดูตัวชนะได้ที่ตะกร้าส้มด้านล่างเลย!`
           },
-          hashtags: '#เปรียบเทียบ #เทียบให้ดูชัดๆ #คุ้มกว่าเยอะ #รีวิวShopee'
+          hashtags: '#เปรียบเทียบ #เทียบให้ดูชัดๆ #ต่างกันชัดเจน #ป้ายยาShopee'
         },
 
         'ASMR': {
@@ -2170,61 +2185,61 @@
             ], variantSeed),
             bodies: [
               `ดูสัมผัสใกล้ๆ สิ... ${mainProof}`,
-              `หยิบมาใช้ทีไรคือเพลินจนใจฟูมาก`,
-              `ราคาน่ารักเบาๆ แค่ ${priceText} เองนะ`
+              `งานเนี๊ยบละมุนมือมาก ${angle.qualityDetail}`,
+              `หยิบมาใช้ทีไรคือเพลินจนใจฟูเลย`
             ],
             cta: `แปะพิกัดไว้ให้เงียบๆ ที่ตะกร้าส้มด้านล่างนะคะ`
           },
           verB: {
             hook: pickVariant([
-              `ค่อยๆ แกะไปด้วยกันนะ... นี่คือ ${name} ที่กำลังฮิตสุดๆ`,
+              `ค่อยๆ แกะไปด้วยกันนะ... นี่คือ ${name} ที่สัมผัสดีมาก`,
               `เสียงเปิดกล่องที่รอคอย... ${name} งานละมุนเกินต้านมาก`
             ], variantSeed),
             bodies: [
               `ลองสัมผัสให้ดูช้าๆ เลย... ${mainProof}`,
-              `คนรีวิวให้ตั้ง ${rating} ดาว ไม่แปลกใจเลยจริงๆ`,
-              `ตอนนี้มีโปร ${promoLine} ด้วยนะ`
+              `ทุกดีเทลนุ่มนวลน่าใช้ ${angle.qualityDetail}`,
+              `เป็นชิ้นที่ใช้เพลินได้ทุกวันเลยนะ`
             ],
             cta: `พิกัดอยู่ตรงตะกร้าส้มด้านล่างนะคะ`
           },
-          hashtags: '#ASMR #ASMRรีวิว #แกะกล่องASMR #เสียงฟินๆ'
+          hashtags: '#ASMR #ASMRแกะกล่อง #เสียงฟินๆ #ป้ายยา'
         },
 
         'ไลฟ์สด': {
           visualStyle: 'High-energy Thai Shopee Live / TikTok Live style, bright ring-light, creator leaning close to lens presenting product right up to camera, fast animated energy',
           audioStyle: 'High-energy fast-paced Thai live-seller cadence, excited urgent friendly vibe',
-          shotRoles: ['เปิดไลฟ์เรียกคนดูหยุดด่วน!', 'ยื่นสินค้าจ่อกล้องโชว์ชัดๆ', 'รัวจุดขายและเทสต์สดหน้ากล้อง', 'ย้ำโปรแรง/คนกดเยอะมาก', 'เร่งกดตะกร้าส้มก่อนหมด!'],
+          shotRoles: ['เปิดไลฟ์เรียกคนดูหยุดด่วน!', 'ยื่นสินค้าจ่อกล้องโชว์ชัดๆ', 'รัวจุดขายและเทสต์สดหน้ากล้อง', 'ย้ำความคุ้มในการใช้งานทุกวัน', 'ชวนกดดูตะกร้าส้มด่วน!'],
           camera: (pos) => {
             if (pos === 'open') return `Bright ring-lit vertical live-stream angle in ${setting}, energetic host leans close waving excitedly and thrusting "${name}" right up to lens.`;
             if (pos === 'close') return `High-energy host gesturing urgently downward toward basket icon while holding "${name}" clearly with bright excited smile.`;
             if (pos === 'detail') return `Live-seller close-up holding "${name}" right up to lens with open palm behind it to focus, then ${angle.demoAction} live.`;
-            return `Dynamic live-host medium shot, lively expressive hand gestures emphasizing the crazy deal on "${name}".`;
+            return `Dynamic live-host medium shot, lively expressive hand gestures emphasizing how great "${name}" works live on camera.`;
           },
           verA: {
             hook: pickVariant([
-              `ทุกคนหยุดก่อน! ใครเข้ามาเห็นคลิปนี้โชคดีมาก ${name} โปรแรงเข้าแล้วแม่!`,
-              `ปักหมุดด่วนๆ! ${name} ตัวท็อปในไลฟ์ที่คนแย่งกันกดมาแล้วทุกคน!`
+              `ทุกคนหยุดก่อน! ใครเลื่อนมาเจอคลิปนี้มาดู ${name} ตัวเด็ดตัวนี้ก่อนเลย!`,
+              `ปักหมุดด่วนๆ! หยิบ ${name} มาโชว์สดๆ หน้ากล้องให้ดูกันชัดๆ แล้วทุกคน!`
             ], variantSeed),
             bodies: [
-              `ยื่นจ่อหน้ากล้องให้ดูชัดๆ เลยนะ จุดขายคือ ${mainProof}`,
-              `ยอดขายในช้อปปี้พุ่งไป ${soldText} ชิ้นแล้ว รีวิวแน่น ${rating} ดาวของแท้แน่นอน`,
-              `ราคาวันนี้คือเดือดมาก ${promoLine} ถูกกว่านี้หาไม่ได้แล้ว!`
+              `ยื่นจ่อหน้ากล้องให้ดูชัดๆ เลยนะ จุดเด่นคือ ${mainProof}`,
+              `ดูงานจริงใกล้ๆ สิแม่ ${angle.qualityDetail}`,
+              `มีติดไว้คือได้ใช้จริงทุกวันแน่นอน ${angle.dailyValue}`
             ],
-            cta: `ใครเห็นตะกร้าส้มมุมล่างรีบกดจ่ายเงินด่วนเลยนะ เดี๋ยวโปรหมดอดได้ราคานี้!`
+            cta: `ใครเห็นตะกร้าส้มมุมล่างรีบกดเข้าไปดูตัวเลือกกันได้เลยนะ แปะพิกัดไว้ให้แล้ว!`
           },
           verB: {
             hook: pickVariant([
-              `แม่จ๋าเข้ามาดูก่อน! ${name} ลดโหดมากเหลือแค่ ${priceText} เอง!`,
-              `ด่วนเลยทุกคน! ใครเล็ง ${name} ไว้ วันนี้ราคาลงแรงมาก!`
+              `แม่จ๋าเข้ามาดูก่อน! ${name} ตัวนี้ลองใช้สดให้ดูเลยว่าปังขนาดไหน!`,
+              `ด่วนเลยทุกคน! ใครเล็ง ${name} ไว้ มาดูตอนใช้งานจริงชัดๆ ตรงนี้!`
             ], variantSeed),
             bodies: [
               `เทสต์สดให้ดูตรงนี้เลยไม่กั๊ก ${mainProof} ปังไม่ไหว`,
-              `คนกดซ้ำกันรัวๆ ยอดขาย ${soldText} ชิ้น การันตีตรงปก`,
-              `กดตอนนี้ ${promoLine} คุ้มแบบจุกๆ เลยแม่!`
+              `จับถนัดมือใช้งานง่ายมาก ${angle.qualityDetail}`,
+              `ชิ้นเดียวจบเอาอยู่จริง ${angle.dailyValue}`
             ],
-            cta: `จิ้มตะกร้าส้มด้านล่างแล้วกดสั่งทันที ช้าหมดอดจริงนะทุกคน!`
+            cta: `จิ้มตะกร้าส้มด้านล่างไปดูรายละเอียดต่อได้เลยนะทุกคน!`
           },
-          hashtags: '#ไลฟ์สดป้ายยา #โปรเด็ดห้ามพลาด #รีบกดตะกร้า #ShopeeLive'
+          hashtags: '#ไลฟ์สดป้ายยา #โชว์ของจริง #ตะกร้าส้ม #ShopeeLive'
         },
 
         'สถานการณ์สมมติ': {
@@ -2245,7 +2260,7 @@
             bodies: [
               `แต่โชคดีมากที่เพื่อนทนเห็นไม่ไหว ยื่น ${name} ตัวนี้มาให้ลอง`,
               `พอลองใช้ดูเท่านั้นแหละ โอ้โห! ${mainProof} กู้สถานการณ์ได้เฉย`,
-              `รู้งี้มีติดไว้ตั้งนานแล้ว ยิ่งรู้ว่า ${promoLine} คือคุ้มเกินเรื่อง`
+              `รู้งี้มีติดไว้ตั้งนานแล้ว เพราะ ${angle.dailyValue}`
             ],
             cta: `ใครกำลังเจอปัญหาเดียวกัน ไม่ต้องทนแล้ว กดตัวช่วยที่ตะกร้าส้มด้านล่างเลย!`
           },
@@ -2257,7 +2272,7 @@
             bodies: [
               `ตอนแรกก็ยังไม่เชื่อหรอกว่าจะเอาอยู่ ลองหยิบ ${name} มาใช้ดู`,
               `ปรากฏว่าเวิร์กจริง! ${mainProof} รอดตายแบบสวยๆ เลย`,
-              `จ่ายแค่ ${priceText} แต่ช่วยชีวิตได้จริง รีวิวตั้ง ${rating} ดาว`
+              `งานดีใช้งานง่ายสุดๆ ${angle.qualityDetail}`
             ],
             cta: `มีติดบ้านติดตัวไว้อุ่นใจกว่าเยอะ กดพิกัดที่ตะกร้าส้มด้านล่างได้เลย!`
           },
@@ -2275,18 +2290,10 @@
       const isSilent = st.speakerOrigin === 'ไม่พากย์ ใช้ซับ';
       const speakerMeta = SPEAKER_ORIGINS.find(o => o.id === st.speakerOrigin) || SPEAKER_ORIGINS[0];
       const angle = extractProductAngles(p);
-      const priceText = `${Number(p.price).toLocaleString()} บาท`;
-      const origText = `${Number(p.origPrice || p.price).toLocaleString()} บาท`;
-      const soldText = Number(p.sold || 0).toLocaleString();
       const extraNote = st.customNote ? st.customNote.trim() : '';
 
       const bp = getStyleBlueprint(st.style, {
         angle,
-        priceText,
-        origText,
-        soldText,
-        rating: p.rating || 4.9,
-        discountPct: p.discountPct || 0,
         extraNote,
         setting: st.setting,
         framing: st.framing,
@@ -2363,8 +2370,8 @@
       const voiceScript = shots.map(s => `[ช็อต ${s.code} · ${s.timeRange} · ${s.role}]\n${s.dialogue}`).join('\n\n');
       const catTag = `#${(p.category || 'Shopee').replace(/[^ก-๙a-zA-Z0-9]/g, '')}`;
       const caption = isVerB
-        ? `${scriptPack.hook}\n🔥 ${p.name.slice(0, 75)}\n⚡ ${p.discountPct > 0 ? `ลด ${p.discountPct}% เหลือ` : 'ราคา'} ฿${Number(p.price).toLocaleString()} (ขายไปแล้ว ${soldText}+ ชิ้น)\n🛒 พิกัดร้านแท้: ${affLink}\n\n${bp.hashtags} ${catTag}`
-        : `${scriptPack.hook}\n✨ ${p.name.slice(0, 75)}\n💸 แค่ ฿${Number(p.price).toLocaleString()} · รีวิว ${p.rating || 4.9} ดาว\n🛒 กดดูพิกัดตรงนี้เลย: ${affLink}\n\n${bp.hashtags} ${catTag}`;
+        ? `${scriptPack.hook}\n✨ ${p.name.slice(0, 75)}\n💡 ${angle.shortBenefit}\n🛒 พิกัดตะกร้าส้ม: ${affLink}\n\n${bp.hashtags} ${catTag}`
+        : `${scriptPack.hook}\n✨ ${p.name.slice(0, 75)}\n🌿 ${angle.wowProof}\n🛒 กดดูพิกัดตรงนี้เลย: ${affLink}\n\n${bp.hashtags} ${catTag}`;
 
       return { shots, voiceScript, caption, visualStyle: bp.visualStyle };
     }
@@ -2395,7 +2402,7 @@
         localStorage.setItem(STORAGE_KEYS.GEMINI_KEY, apiKey);
         try {
           const styleDesc = (VIDEO_STYLES.find(x => x.id === st.style)?.desc) || st.style;
-          const prompt = `You are a top viral Thai TikTok & Shopee Video copywriter. Create 2 ultra-engaging, natural-sounding Thai spoken scripts strictly matching the video style "${st.style}" (${styleDesc}). Product: "${p.name}" (price ${p.price} THB, sold ${p.sold}). Shot roles: ${versionA.shots.map(s => s.role).join(' -> ')}. Start shot 1 with a strong 3-second scroll-stopping Thai hook (no robotic ad language). Version A = relatable natural viral tone; Version B = punchier curiosity/deal hook. Exactly ${versionA.shots.length} short natural Thai spoken lines each (10-18 words per shot so it fits 6-7 seconds cleanly). Extra note: ${st.customNote || 'none'}. Return ONLY JSON: {"aLines":[...],"bLines":[...],"aCaption":"...","bCaption":"..."}`;
+          const prompt = `You are a top viral Thai TikTok & Shopee Video copywriter. Create 2 ultra-engaging, natural-sounding Thai spoken scripts strictly matching the video style "${st.style}" (${styleDesc}). Product: "${p.name}" (category: ${p.category}). Shot roles: ${versionA.shots.map(s => s.role).join(' -> ')}. STRICT RULES: NEVER mention price, baht, budget, discounts, promotions, star ratings, reviews, or sales numbers. Focus 100% on real-life usage, solving everyday problems, texture/build quality, and practical daily convenience. Start shot 1 with a strong 3-second scroll-stopping Thai hook. Version A = relatable natural storytelling; Version B = punchier curiosity/direct-benefit hook. Exactly ${versionA.shots.length} short natural Thai spoken lines each (10-18 words per shot so it fits 6-7 seconds cleanly). Extra note: ${st.customNote || 'none'}. Return ONLY JSON: {"aLines":[...],"bLines":[...],"aCaption":"...","bCaption":"..."}`;
           const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -2474,7 +2481,6 @@
       }
 
       try {
-        // Convert SVG or uploaded image to a clean 720x720 PNG so Flow / Meta AI accepts it directly
         const img = new Image();
         img.crossOrigin = 'anonymous';
         await new Promise((resolve, reject) => {
@@ -2563,7 +2569,7 @@
         ${renderProductThumbHtml(r.product, 'w-14 h-14')}
         <div class="min-w-0">
           <p class="font-display font-bold text-xs text-main text-stone-100 line-clamp-1">${escapeHtml(r.product.name)}</p>
-          <p class="text-[11px] text-[#FF6338] font-bold">฿${Number(r.product.price).toLocaleString()}</p>
+          <p class="text-[11px] text-sub text-stone-400">หมวด: ${escapeHtml(r.product.category || 'สินค้าทั่วไป')}</p>
           <p class="text-[10px] text-sub text-stone-400 mt-0.5">${r.product.imageUrl ? 'พร้อมบันทึกรูปสินค้าจริงลงเครื่อง' : 'ตัวอย่าง (นำเข้า CSV เพื่อใช้รูปจริง)'}</p>
         </div>
       `;
@@ -2719,7 +2725,6 @@
             src.connect(audioCtx.destination);
             audioEl.play().catch(() => {});
           } else {
-            // Capture original audio from each video clip
             try {
               const vSrc = audioCtx.createMediaElementSource(video);
               vSrc.connect(dest);
