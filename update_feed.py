@@ -15,7 +15,7 @@ Shopee Product Feed (.csv) -> Top 50 JSON Auto-Updater
 name: Update Shopee Product Feed Daily
 on:
   schedule:
-    - cron: '30 3 * * *' # 10:30 น. เวลาไทย (UTC+7)
+    - cron: '17 22 * * *' # 05:17 น. เวลาไทย (UTC+7 · เวลานอกพีค ลดโอกาสติด 429)
   workflow_dispatch:      # กดรันเองได้ทุกเมื่อ
 
 permissions:
@@ -50,8 +50,11 @@ import heapq
 import io
 import json
 import os
+import random
 import re
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -122,13 +125,73 @@ def find_col(headers_lower, patterns):
     return -1
 
 
+def open_feed_with_retry(url, max_retries=5):
+    """เปิดลิงก์ CSV พร้อมระบบ Retry + พักรอแบบสุ่มเมื่อเจอ HTTP 429 หรือเซิร์ฟเวอร์หนาแน่น"""
+    headers = {
+        "User-Agent": (
+            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) "
+            "Chrome/131.0.0.0 Safari/537.36"
+        ),
+        "Accept": "text/csv,application/csv,text/plain,*/*;q=0.8",
+        "Accept-Language": "th-TH,th;q=0.9,en-US;q=0.8,en;q=0.7",
+        "Accept-Encoding": "identity",
+        "Referer": "https://affiliate.shopee.co.th/",
+        "Connection": "keep-alive",
+    }
+
+    last_err = None
+    for attempt in range(max_retries):
+        try:
+            req = urllib.request.Request(url, headers=headers)
+            return urllib.request.urlopen(req, timeout=180)
+        except urllib.error.HTTPError as e:
+            last_err = e
+            if e.code in (429, 500, 502, 503, 504) and attempt < max_retries - 1:
+                retry_after = e.headers.get("Retry-After") if e.headers else None
+                if retry_after and retry_after.isdigit():
+                    wait_sec = min(int(retry_after), 300) + random.uniform(2, 8)
+                else:
+                    # พักรอแบบเพิ่มขึ้นเรื่อยๆ: ~35 วิ -> ~65 วิ -> ~125 วิ -> ~245 วิ
+                    wait_sec = (30 * (2 ** attempt)) + random.uniform(3, 12)
+                print(
+                    f"[Attempt {attempt + 1}/{max_retries}] HTTP {e.code} ({e.reason}) "
+                    f"-> พักรอ {wait_sec:.1f} วินาทีแล้วลองใหม่..."
+                )
+                time.sleep(wait_sec)
+                continue
+            raise
+        except urllib.error.URLError as e:
+            last_err = e
+            if attempt < max_retries - 1:
+                wait_sec = 20 * (attempt + 1) + random.uniform(2, 6)
+                print(
+                    f"[Attempt {attempt + 1}/{max_retries}] Connection error ({e.reason}) "
+                    f"-> พักรอ {wait_sec:.1f} วินาทีแล้วลองใหม่..."
+                )
+                time.sleep(wait_sec)
+                continue
+            raise
+
+    raise last_err
+
+
 def run():
     if not FEED_URL:
         raise RuntimeError("ไม่พบ SHOPEE_FEED_URL กรุณาตั้งค่า Secret ใน GitHub ก่อนรัน")
 
     print("Downloading Shopee CSV feed via streaming...")
-    req = urllib.request.Request(FEED_URL, headers={"User-Agent": "Mozilla/5.0"})
-    resp = urllib.request.urlopen(req, timeout=180)
+    try:
+        resp = open_feed_with_retry(FEED_URL, max_retries=5)
+    except urllib.error.HTTPError as e:
+        if e.code == 429 and os.path.exists(OUTPUT_FILE):
+            print(
+                "⚠️ Shopee จำกัดการเข้าถึงชั่วคราว (HTTP 429) ครบทุกครั้งที่ลองใหม่แล้ว — "
+                "ขอเก็บไฟล์ products.json ชุดเดิมไว้ใช้งานต่อและจะลองอัปเดตใหม่อีกครั้งในรอบถัดไป"
+            )
+            return
+        raise
+
     text_stream = io.TextIOWrapper(resp, encoding="utf-8", errors="replace", newline="")
 
     reader = csv.reader(text_stream)
